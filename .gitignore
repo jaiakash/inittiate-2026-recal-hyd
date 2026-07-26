@@ -1,0 +1,17 @@
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# IDE Files
+.vscode/
+.idea/
+
+# Node modules / Dependencies (if added later)
+node_modules/
+dist/
+build/

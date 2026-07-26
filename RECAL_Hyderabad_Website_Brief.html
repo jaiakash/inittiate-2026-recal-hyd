@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RECAL Hyderabad — Website Design Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#FBF4DE;--paper:#FFFCF3;--navy:#1B3A5E;--navy-deep:#14304E;--red:#E1382B;
+ --gold:#C29B45;--ink:#2E2A1C;--muted:#6E6A58;--hair:rgba(27,58,94,.16);--hair2:rgba(27,58,94,.08);
+ --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",monospace;--wrap:1080px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--red)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 26px}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);margin:0;line-height:1.12;font-weight:600}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.01em}
+h3{font-size:1.15rem}
+p{margin:0 0 1rem}
+.eyebrow{font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:12px}
+.muted{color:var(--muted)}
+section{padding:56px 0;border-top:1px solid var(--hair)}
+.sec-head{max-width:64ch;margin-bottom:30px}
+.sec-head p{color:#4a4634;margin-top:10px}
+.note{font-size:.86rem;color:var(--muted)}
+
+/* cover */
+.cover{background:var(--navy-deep);color:#F3ECD6;padding:70px 0 60px;border:0}
+.cover .brand{font-weight:700;font-size:1.15rem;letter-spacing:-.01em;margin-bottom:26px}
+.cover .brand .r{color:var(--red)}.cover .brand .h{color:#fff}
+.cover h1{color:#fff;font-size:clamp(2.4rem,5.4vw,3.9rem);letter-spacing:-.02em;max-width:16ch}
+.cover h1 em{color:var(--gold);font-style:italic}
+.cover p{color:#cdd5dd;max-width:56ch;margin-top:18px;font-size:1.08rem}
+.cover .meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;font-size:.84rem;color:#9fb0bd}
+.cover .meta b{color:#F3ECD6;font-weight:600}
+
+/* palette */
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sw{border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:var(--paper)}
+.sw .chip{height:64px}.sw .lab{padding:8px 10px}
+.sw .nm{font-weight:600;font-size:.8rem;color:var(--navy)}
+.sw .hx{font:500 .72rem var(--mono);color:var(--muted)}
+.typ{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.typ .box{background:var(--paper);border:1px solid var(--hair);border-radius:14px;padding:24px}
+.typ .role{font:600 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.typ .disp{font-family:var(--serif);font-size:2.4rem;color:var(--navy);font-weight:600;line-height:1}
+.typ .disp small{display:block;font-size:.85rem;font-family:var(--sans);color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:10px;font-weight:600}
+.typ .bodyspec{font-size:1rem;color:var(--ink)}
+.typ .bodyspec .lbl{font:600 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+
+/* browser frame mock */
+.frame{border:1px solid var(--hair);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(20,48,78,.4);background:var(--bg)}
+.frame .bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#EDE4C8;border-bottom:1px solid var(--hair)}
+.frame .bar i{width:11px;height:11px;border-radius:50%;background:#c9bfa0;display:inline-block}
+.frame .bar .url{margin-left:12px;background:#fffdf6;border:1px solid var(--hair);border-radius:7px;padding:5px 14px;font:500 .78rem var(--mono);color:var(--muted);flex:1;max-width:340px}
+.mock{padding:0}
+.mock .mnav{display:flex;align-items:center;gap:20px;padding:16px 24px;border-bottom:1px solid var(--hair)}
+.mock .mnav .b{font-weight:700}.mock .mnav .b .r{color:var(--red)}.mock .mnav .b .h{color:var(--navy)}
+.mock .mnav .links{margin-left:auto;display:flex;gap:18px;font-size:.82rem;color:var(--navy)}
+.mock .mnav .cta{background:var(--red);color:#fff;padding:8px 16px;border-radius:999px;font-size:.8rem;font-weight:600}
+.mock .mhero{padding:44px 24px 30px}
+.mock .mhero .eb{font:600 .68rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.mock .mhero h2{font-size:clamp(2rem,4.4vw,3.1rem);margin:16px 0 12px;max-width:15ch}
+.mock .mhero h2 em{color:var(--red);font-style:italic}
+.mock .mhero p{max-width:48ch;color:#4a4634}
+.mock .mhero .row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.mock .mhero .row .p1{background:var(--red);color:#fff;padding:11px 20px;border-radius:999px;font-size:.85rem;font-weight:600}
+.mock .mhero .row .p2{border:1.5px solid var(--navy);color:var(--navy);padding:11px 20px;border-radius:999px;font-size:.85rem;font-weight:600}
+.mock .dband{display:flex;gap:0;border-top:1px solid var(--hair);margin-top:30px}
+.mock .dband .d{flex:1;padding:12px 14px;border-left:1px solid var(--hair2);font-family:var(--serif);color:var(--navy);font-weight:500}
+.mock .dband .d:first-child{border-left:0}
+.mock .dband .d span{display:block;font:600 .6rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+.mock .mstrip{background:var(--navy);color:#F3ECD6;padding:14px 24px;display:flex;gap:14px;flex-wrap:wrap;font-family:var(--serif);align-items:center}
+.mock .mstrip .arrow{color:var(--gold)}
+.mock .mstrip .lk{margin-left:auto;color:var(--gold);font-family:var(--sans);font-weight:600;font-size:.78rem}
+
+/* sitemap */
+.tree{display:flex;flex-direction:column;align-items:center;gap:14px}
+.tree .root{background:var(--navy);color:#fff;font-family:var(--serif);font-weight:600;padding:10px 26px;border-radius:10px}
+.tree .kids{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.tree .k{background:var(--paper);border:1px solid var(--hair);border-radius:10px;padding:12px 16px;min-width:130px;text-align:center}
+.tree .k .t{font-family:var(--serif);font-weight:600;color:var(--navy)}
+.tree .k .s{font-size:.76rem;color:var(--muted);margin-top:3px}
+.tree .k.admin{border-style:dashed;background:transparent}
+
+/* workflow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--paper);border:1px solid var(--hair);border-radius:14px;padding:20px;position:relative}
+.step .num{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:600 .9rem/30px var(--sans);text-align:center;margin-bottom:12px}
+.step h4{font-size:1.02rem;margin-bottom:6px}.step p{font-size:.85rem;color:var(--muted);margin:0}
+.step:not(:last-child):after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;z-index:2}
+.adminline{margin-top:18px;background:var(--navy);color:#EFE8D2;border-radius:12px;padding:16px 20px;font-size:.9rem}
+.adminline b{color:var(--gold)}
+
+/* directory mock */
+.dirwrap{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:start}
+.dfilter{display:flex;gap:10px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--hair);border-radius:999px;padding:9px 11px;margin-bottom:14px}
+.dfilter .s{flex:1;min-width:150px;color:var(--muted);font-size:.86rem;padding:2px 8px}
+.dfilter .c{border:1px solid var(--hair);background:var(--bg);border-radius:999px;padding:6px 13px;font-size:.78rem;color:var(--navy)}
+.pc{background:var(--paper);border:1px solid var(--hair);border-radius:12px;padding:14px;display:flex;gap:12px;margin-bottom:10px}
+.pc .av{width:44px;height:44px;border-radius:11px;background:var(--navy);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;flex:none}
+.pc .nm{font-family:var(--serif);font-weight:600;color:var(--navy);font-size:.98rem}
+.pc .by{font:600 .68rem/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin:3px 0}
+.pc .rl{font-size:.84rem;color:var(--muted)}
+.pc .li{font-size:.78rem;font-weight:600;color:var(--red)}
+.model{background:var(--paper);border:1px solid var(--hair);border-radius:14px;padding:20px}
+.model h4{margin-bottom:12px}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--hair);border-radius:7px;padding:5px 9px;font:500 .74rem var(--mono);color:var(--navy);margin:0 5px 6px 0}
+.priv{margin-top:14px;font-size:.82rem;color:var(--muted);border-left:3px solid var(--gold);padding-left:12px}
+.lockwrap{position:relative;border-radius:14px;overflow:hidden}
+.lockwrap .cards{filter:blur(2.5px);opacity:.5;pointer-events:none;user-select:none}
+.lockbadge{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.lockbadge .pill{background:var(--navy);color:#fff;border-radius:999px;padding:9px 20px;font-weight:600;font-size:.9rem}
+.lockbadge .sub{font-size:.82rem;color:var(--navy);background:rgba(251,244,222,.92);padding:5px 14px;border-radius:8px;font-weight:600}
+.access{background:var(--paper);border:1px solid var(--hair);border-radius:14px;padding:20px}
+.access h4{margin-bottom:12px}
+.access .st{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--hair2)}
+.access .st:last-of-type{border-bottom:0}
+.access .st .n{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:600 .8rem/26px var(--sans);text-align:center;flex:none}
+.access .st b{color:var(--navy)}.access .st small{display:block;color:var(--muted);font-size:.85rem}
+
+/* tech */
+.stack{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.tbox{flex:1;min-width:150px;background:var(--paper);border:1px solid var(--hair);border-radius:12px;padding:18px}
+.tbox .role{font:600 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.tbox .pick{font-family:var(--serif);font-weight:600;color:var(--navy);font-size:1.05rem}
+.tbox .alt{font-size:.8rem;color:var(--muted);margin-top:4px}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rcol{background:var(--paper);border:1px solid var(--hair);border-radius:14px;padding:20px}
+.rcol .v{font-family:var(--serif);font-weight:600;color:var(--red);font-size:1.1rem}
+.rcol .w{font-size:.78rem;color:var(--muted);margin:2px 0 12px}
+.rcol ul{margin:0;padding-left:18px}.rcol li{font-size:.88rem;margin-bottom:6px}
+
+/* decisions */
+.dec{counter-reset:d;list-style:none;padding:0;margin:0}
+.dec li{counter-increment:d;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--hair2)}
+.dec li:before{content:counter(d);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font:600 .85rem/28px var(--sans);text-align:center}
+.dec b{color:var(--navy)}
+.misgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mcard{background:var(--paper);border:1px solid var(--hair);border-radius:12px;padding:16px 18px}
+.mcard .t{font-family:var(--serif);font-weight:600;color:var(--navy);font-size:1rem;margin-bottom:4px}
+.mcard .d{font-size:.84rem;color:var(--muted)}
+.mcard .req{display:inline-block;margin-top:8px;font:600 .62rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+@media(max-width:820px){.misgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.misgrid{grid-template-columns:1fr}}
+.ob-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ob{background:var(--paper);border:1px solid var(--hair);border-radius:14px;padding:20px;text-align:center}
+.ob .av{width:58px;height:58px;border-radius:16px;background:var(--navy);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;font-size:1.25rem;margin:0 auto 12px}
+.ob .role2{font:600 .64rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.ob .nm2{font-family:var(--serif);color:var(--navy);font-weight:500;font-size:.95rem}
+@media(max-width:820px){.ob-grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.ob-grid{grid-template-columns:1fr 1fr}}
+
+.foot{background:var(--navy);color:#cdd5dd;padding:34px 0;text-align:center;font-size:.85rem;border:0}
+.foot .brand{color:#fff;font-family:var(--serif);font-size:1.1rem;margin-bottom:6px}
+
+@media(max-width:820px){
+ .swatches{grid-template-columns:repeat(3,1fr)}.typ,.dirwrap{grid-template-columns:1fr}
+ .flow,.road{grid-template-columns:1fr 1fr}.step:after{display:none}
+ .mock .mnav .links{display:none}
+}
+@media(max-width:520px){.flow,.road,.swatches{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover"><div class="wrap">
+  <div class="brand"><span class="r">recal</span><span class="h">hyderabad</span></div>
+  <h1>Website — design brief &amp; <em>wireframe</em></h1>
+  <p>One browsable page to align on the look, the pages, and the plan before we build. Minimal, elite, and actionable — and unmistakably in our alumni brand.</p>
+  <div class="meta"><span><b>For:</b> the developer + committee</span><span><b>Brand:</b> RECAL Hyderabad</span><span><b>Status:</b> for review</span></div>
+</div></div>
+
+<!-- THE LOOK -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">01 · The look</span><h2>Our brand, on the web.</h2>
+  <p>The same palette and heritage feel as our posters — carried onto the site with restraint. Boldness spent in one place; everything around it quiet.</p></div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#FBF4DE"></div><div class="lab"><div class="nm">Cream / bg</div><div class="hx">#FBF4DE</div></div></div>
+    <div class="sw"><div class="chip" style="background:#FFFCF3"></div><div class="lab"><div class="nm">Paper</div><div class="hx">#FFFCF3</div></div></div>
+    <div class="sw"><div class="chip" style="background:#1B3A5E"></div><div class="lab"><div class="nm">Navy</div><div class="hx">#1B3A5E</div></div></div>
+    <div class="sw"><div class="chip" style="background:#E1382B"></div><div class="lab"><div class="nm">Red · CTA</div><div class="hx">#E1382B</div></div></div>
+    <div class="sw"><div class="chip" style="background:#C29B45"></div><div class="lab"><div class="nm">Gold</div><div class="hx">#C29B45</div></div></div>
+    <div class="sw"><div class="chip" style="background:#2E2A1C"></div><div class="lab"><div class="nm">Ink · body</div><div class="hx">#2E2A1C</div></div></div>
+  </div>
+  <div class="typ">
+    <div class="box"><div class="role">Display — Fraunces</div><div class="disp">Trichy roots, Hyderabad home.<small>headlines · editorial · used with restraint</small></div></div>
+    <div class="box"><div class="role">Body / UI — Inter</div><div class="bodyspec"><p class="lbl">Eyebrow label</p><p style="margin:.3rem 0 0">Clean, readable body copy for everything functional — navigation, cards, forms and captions. Buttons say exactly what they do: <b>Register</b>, <b>Join now</b>.</p></div></div>
+  </div>
+  <p class="note" style="margin-top:16px"><b>Signature motif:</b> a cross-generational “decades” band (1970s → 2020s) — the 1974-to-2026 span made visible — recurring quietly across the site.</p>
+</div></section>
+
+<!-- THE MOCKUP -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">02 · The home page</span><h2>What visitors land on.</h2>
+  <p>Type-led hero, two clear actions, the heritage line, then a scroll of what the chapter is and how to plug in. (Full clickable version in the accompanying <code>Wireframe.html</code>.)</p></div>
+  <div class="frame">
+    <div class="bar"><i></i><i></i><i></i><div class="url">recalhyderabad.org</div></div>
+    <div class="mock">
+      <div class="mnav"><div class="b"><span class="r">recal</span><span class="h">hyderabad</span></div><div class="links"><span>About</span><span>Events</span><span>Directory</span><span>Get involved</span></div><span class="cta">Register</span></div>
+      <div class="mhero">
+        <div class="eb">RECAL · Hyderabad Chapter</div>
+        <h2>Trichy roots, <em>Hyderabad</em> home.</h2>
+        <p>The Hyderabad chapter of the REC &amp; NIT Trichy alumni network — reconnect, mentor, hire, build, give back. One city, five decades of alumni.</p>
+        <div class="row"><span class="p1">Register for iNITTiate 2026 →</span><span class="p2">Browse the directory</span></div>
+        <div class="dband">
+          <div class="d">1970s<span>pioneers</span></div><div class="d">1980s<span>REC era</span></div><div class="d">1990s<span></span></div><div class="d">2000s<span>NIT era</span></div><div class="d">2010s<span></span></div><div class="d">2020s<span>newest</span></div>
+        </div>
+      </div>
+      <div class="mstrip"><span>REC, 1964</span><span class="arrow">→</span><span>NIT Tiruchirappalli</span><span class="arrow">→</span><span>RECAL Hyderabad</span><span class="lk">nittrichyalumni.org ↗ &nbsp; nitt.edu ↗</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SITEMAP -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">03 · The pages</span><h2>Everything, mapped.</h2></div>
+  <div class="tree">
+    <div class="root">Home</div>
+    <div class="kids">
+      <div class="k"><div class="t">About</div><div class="s">who we are · history</div></div>
+      <div class="k"><div class="t">Mission &amp; roadmap</div><div class="s">why we exist · where we're going</div></div>
+      <div class="k"><div class="t">Office bearers</div><div class="s">the committee</div></div>
+      <div class="k"><div class="t">Events</div><div class="s">upcoming · detail · past archive</div></div>
+      <div class="k"><div class="t">Directory 🔒</div><div class="s">members-only · unlock by attending</div></div>
+      <div class="k"><div class="t">Get involved</div><div class="s">join · volunteer · mentor · give</div></div>
+      <div class="k"><div class="t">Stories</div><div class="s">alumni spotlights</div></div>
+      <div class="k"><div class="t">Contact</div><div class="s">email · WhatsApp · socials</div></div>
+      <div class="k admin"><div class="t">Admin</div><div class="s">private · run events &amp; directory</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- MISSION & ROADMAP -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">04 · Mission &amp; roadmap</span><h2>Why the chapter exists — and where it's going.</h2></div>
+  <div style="background:var(--navy);color:#F3ECD6;border-radius:16px;padding:30px 32px;margin-bottom:24px">
+    <div style="font:600 .68rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Our mission</div>
+    <div style="font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,1.95rem);color:#fff;line-height:1.28;max-width:36ch">To bring every generation of NIT Trichy alumni in Hyderabad together — to reconnect, open doors for one another, welcome each new batch to the city, and give back to the institute and its students.</div>
+  </div>
+  <div class="road">
+    <div class="rcol"><div class="v">Now · 2026</div><div class="w">get the community moving</div><ul><li>Grow the Hyderabad member base across every batch</li><li>iNITTiate 2026 + regular informal meetups</li><li>Launch the directory &amp; the featured-alumni series</li></ul></div>
+    <div class="rcol"><div class="v">Next · 2027</div><div class="w">make it useful</div><ul><li>Mentorship &amp; referrals within the network</li><li>Jobs / co-founder / opportunity board</li><li>Batch corners &amp; quarterly socials</li></ul></div>
+    <div class="rcol"><div class="v">Later</div><div class="w">build the institution</div><ul><li>Register the chapter · open a current account</li><li>Student support &amp; 80G-enabled giving</li><li>Deeper ties with NIT Trichy &amp; the parent body</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:12px">Draft mission &amp; goals — for the committee to refine.</p>
+</div></section>
+
+<!-- OFFICE BEARERS -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">05 · Office bearers</span><h2>The people who run the chapter.</h2>
+  <p>The committee — names &amp; photos to be filled from the current slate (placeholders shown). Each links to their LinkedIn.</p></div>
+  <div class="ob-grid">
+    <div class="ob"><div class="av">NN</div><div class="role2">President</div><div class="nm2">Name · Batch</div></div>
+    <div class="ob"><div class="av">NN</div><div class="role2">Vice President</div><div class="nm2">Name · Batch</div></div>
+    <div class="ob"><div class="av">NN</div><div class="role2">Secretary</div><div class="nm2">Name · Batch</div></div>
+    <div class="ob"><div class="av">NN</div><div class="role2">Joint Secretary</div><div class="nm2">Name · Batch</div></div>
+    <div class="ob"><div class="av">NN</div><div class="role2">Treasurer</div><div class="nm2">Name · Batch</div></div>
+    <div class="ob"><div class="av">NN</div><div class="role2">Events</div><div class="nm2">Name · Batch</div></div>
+    <div class="ob"><div class="av">NN</div><div class="role2">Communications</div><div class="nm2">Name · Batch</div></div>
+    <div class="ob"><div class="av">NN</div><div class="role2">Membership</div><div class="nm2">Name · Batch</div></div>
+  </div>
+</div></section>
+
+<!-- EVENT WORKFLOW -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">06 · Event management</span><h2>From invite to check-in.</h2>
+  <p>Every event page carries the same simple attendee flow. Committee runs it all from a private admin view.</p></div>
+  <div class="flow">
+    <div class="step"><div class="num">1</div><h4>Register</h4><p>Short form — batch, branch, guests.</p></div>
+    <div class="step"><div class="num">2</div><h4>Contribute</h4><p>Pay online — ₹1,500 / ₹2,500 tiers, +₹1,500 per guest.</p></div>
+    <div class="step"><div class="num">3</div><h4>Confirmation</h4><p>Email + a QR pass with venue &amp; logistics.</p></div>
+    <div class="step"><div class="num">4</div><h4>Check in</h4><p>Scan the QR at the door — find your batch corner.</p></div>
+  </div>
+  <div class="adminline"><b>Committee (private):</b> create an event · open registrations · track RSVPs &amp; payments live · auto reminders · export the guest list · QR check-in · push photos to the archive.</div>
+  <p class="note" style="margin-top:12px"><b>MVP shortcut:</b> keep the existing Google Form for the first event; add in-site form + Razorpay + QR in v2.</p>
+</div></section>
+
+<!-- DIRECTORY -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">07 · Alumni directory</span><h2>Members only — unlocked by showing up.</h2>
+  <p>The directory links out to alumni's LinkedIn, so it's deliberately <b>not public</b>. It opens only to <b>verified members who have attended an event</b> — which protects everyone's details, keeps it un-scrapable, and gives people a real reason to come.</p></div>
+  <div class="dirwrap">
+    <div class="lockwrap">
+      <div class="cards">
+        <div class="dfilter"><span class="s">⌕ Search name, company or role…</span><span class="c">Batch ▾</span><span class="c">Branch ▾</span><span class="c">City ▾</span></div>
+        <div class="pc"><div class="av">AK</div><div><div class="nm">Verified member</div><div class="by">B.Tech · CSE · 2025</div><div class="rl">Software Engineer, Google</div><div class="li">in · Connect on LinkedIn ↗</div></div></div>
+        <div class="pc"><div class="av">VM</div><div><div class="nm">Verified member</div><div class="by">B.E. · EEE · 1999</div><div class="rl">VP Product, Head Digital Works</div><div class="li">in · Connect on LinkedIn ↗</div></div></div>
+      </div>
+      <div class="lockbadge"><div class="pill">🔒 Members only</div><div class="sub">Unlocks after your first event</div></div>
+    </div>
+    <div class="access">
+      <h4>How access works</h4>
+      <div class="st"><div class="n">1</div><div><b>Anyone</b><small>Browse the site &amp; register for an event.</small></div></div>
+      <div class="st"><div class="n">2</div><div><b>Attend</b><small>Your QR check-in verifies you as a genuine alum.</small></div></div>
+      <div class="st"><div class="n">3</div><div><b>Unlocked</b><small>Sign in (email link) to search the directory &amp; connect.</small></div></div>
+      <div class="priv"><b>Profiles stay opt-in</b> · public LinkedIn only, no phone/email published · easy claim/edit/remove. Seeded from the data we already collect for the feature cards.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- TECH -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">08 · Build, pragmatically</span><h2>Lean stack for a volunteer chapter.</h2>
+  <p>Static-first, cheap to host, easy for non-devs to update. Heavier alumni-SaaS (Almabase / Hivebrite) only if we later want logins &amp; matching.</p></div>
+  <div class="stack">
+    <div class="tbox"><div class="role">Frontend</div><div class="pick">Astro / Next + Tailwind</div><div class="alt">tokens above → theme</div></div>
+    <div class="tbox"><div class="role">Content &amp; data</div><div class="pick">Airtable / Sheets</div><div class="alt">events + directory, committee-editable</div></div>
+    <div class="tbox"><div class="role">Register &amp; pay</div><div class="pick">UPI-first → Razorpay*</div><div class="alt">*once there's an association bank a/c</div></div>
+    <div class="tbox"><div class="role">Members · auth</div><div class="pick">Magic-link (Supabase / Clerk)</div><div class="alt">gates the directory</div></div>
+    <div class="tbox"><div class="role">Host</div><div class="pick">Vercel / Netlify</div><div class="alt">free tier · custom domain</div></div>
+  </div>
+</div></section>
+
+<!-- ROADMAP -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">09 · Build roadmap</span><h2>Ship something before 8 August.</h2></div>
+  <div class="road">
+    <div class="rcol"><div class="v">v1 · MVP</div><div class="w">~1–2 weekends</div><ul><li>Home, About, Events (Google Form), Get involved, Contact</li><li>A locked “directory — unlock by attending” teaser</li><li>On Vercel, custom domain · drives iNITTiate registrations</li></ul></div>
+    <div class="rcol"><div class="v">v2</div><div class="w">post-event</div><ul><li>Member sign-in + the <b>gated directory</b> (verified + attended)</li><li>In-site registration + Razorpay + QR check-in (sets the “attended” flag)</li><li>Self-serve profile · gallery · newsletter</li></ul></div>
+    <div class="rcol"><div class="v">v3</div><div class="w">later</div><ul><li>Members area · magic-link login</li><li>Mentorship / opportunity board</li><li>Automation &amp; analytics</li></ul></div>
+  </div>
+</div></section>
+
+<!-- ALSO PLAN FOR -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">10 · Also plan for</span><h2>The bits that are easy to forget.</h2>
+  <p>Not blockers for a first cut — but they make the site trustworthy, compliant and durable. A couple are prerequisites for collecting money cleanly.</p></div>
+  <div style="background:var(--navy-deep);color:#EFE8D2;border-radius:14px;padding:22px 24px;margin-bottom:18px">
+    <div style="font:600 .68rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">The real payment enabler</div>
+    <div style="font-family:var(--serif);font-size:1.25rem;color:#fff;margin-bottom:6px">A registered entity + a current bank account.</div>
+    <div style="color:#cdd5dd;font-size:.92rem">Razorpay/Cashfree need a bank account (ideally in the association's name). Until then, <b style="color:#fff">UPI to the treasurer</b> — a static UPI QR on the confirmation, reconciled against registrations — is the clean interim, with transparent bookkeeping and receipts. Registering the chapter (society/trust, or under the parent body) also unlocks 80G donations later.</div>
+  </div>
+  <div class="misgrid">
+    <div class="mcard"><div class="t">Policy pages</div><div class="d">Privacy, Terms, Refund/Cancellation, Contact.</div><span class="req">Required for payments + DPDP</span></div>
+    <div class="mcard"><div class="t">Code of conduct</div><div class="d">Event &amp; directory behaviour — no spam or scraping.</div></div>
+    <div class="mcard"><div class="t">Photo / media consent</div><div class="d">For event galleries shown on the site &amp; socials.</div></div>
+    <div class="mcard"><div class="t">Receipts</div><div class="d">Auto-acknowledge every contribution by email.</div></div>
+    <div class="mcard"><div class="t">FAQ</div><div class="d">Answers the repeat questions — cuts committee load.</div></div>
+    <div class="mcard"><div class="t">Analytics &amp; share images</div><div class="d">Track signups; posters as WhatsApp/OG previews.</div></div>
+  </div>
+</div></section>
+
+<!-- DECISIONS -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">11 · Decisions to confirm</span><h2>A few calls for the committee.</h2></div>
+  <ol class="dec">
+    <li><b>Domain</b> — subdomain under the parent body (e.g. <code>hyderabad.nittrichyalumni.org</code>) or a standalone <code>recalhyderabad.org</code>?</li>
+    <li><b>Payments</b> — online (Razorpay) from v1, or keep offline/UPI at first?</li>
+    <li><b>Directory verification</b> — “attended” is set automatically on event QR check-in. Do we also allow a manual committee verify (for alumni who join before their first event)?</li>
+    <li><b>Auth method</b> — magic-link email sign-in (recommended, no passwords). Confirm the provider (Supabase / Clerk / Auth.js).</li>
+    <li><b>Ownership</b> — who holds the repo, the Airtable, and the content long-term (put the repo in a chapter GitHub org, not a personal account).</li>
+  </ol>
+</div></section>
+
+<div class="foot"><div class="wrap">
+  <div class="brand"><span style="color:var(--red)">recal</span><span style="color:#fff">hyderabad</span></div>
+  <div>Website design brief · for review by the chapter committee · © 2026 RECAL Hyderabad — NIT Trichy Alumni</div>
+  <div style="margin-top:8px"><a href="https://www.nittrichyalumni.org" style="color:var(--gold)">nittrichyalumni.org</a> &nbsp;·&nbsp; <a href="https://www.nitt.edu" style="color:var(--gold)">nitt.edu</a></div>
+</div></div>
+
+</body>
+</html>
