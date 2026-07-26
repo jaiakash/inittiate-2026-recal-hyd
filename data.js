@@ -88,17 +88,5 @@ export const alumniSpotlights = [
     bringsToTable: "Technical guidance & industry insight",
     hopingToFind: "Hiring opportunities",
     image: "images/WhatsApp Image 2026-07-21 at 13.37.53.jpeg"
-  },
-  {
-    id: "sanjay-majji",
-    name: "Sanjay Majji",
-    degree: "B.Tech Electronics & Communication",
-    batch: "Class of 2026",
-    badge: "NEWEST GRAD",
-    role: "Ex-Qualcomm SWE Intern · E-Cell Manager, NIT Trichy",
-    quote: "I've registered — hope to meet you on 8 August!",
-    bringsToTable: "Technical guidance & industry insight",
-    hopingToFind: "A co-founder to build with",
-    image: "images/WhatsApp Image 2026-07-26 at 17.23.42.jpeg"
   }
 ];
