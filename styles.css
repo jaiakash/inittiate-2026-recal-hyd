@@ -177,7 +177,16 @@ header.nav {
   letter-spacing: -0.01em;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 8px;
+}
+
+.nav-logo {
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 2px 8px rgba(27, 58, 94, 0.15);
 }
 
 .brand .r {
@@ -194,7 +203,6 @@ header.nav {
   color: var(--gold);
   padding: 2px 6px;
   border-radius: 4px;
-  margin-left: 8px;
   letter-spacing: 0.05em;
   font-family: var(--sans);
   font-weight: 600;
@@ -277,8 +285,26 @@ header.nav {
 
 /* Hero Section */
 .hero {
-  padding: 72px 0 44px;
+  padding: 64px 0 44px;
   position: relative;
+}
+
+.hero-brand-wrap {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.hero-seal-logo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(27, 58, 94, 0.18);
+  flex-shrink: 0;
 }
 
 .hero h1 {
@@ -540,6 +566,16 @@ section {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.event-seal-logo {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+}
+
 .event-poster .tag {
   font: 600 0.72rem/1 var(--sans);
   letter-spacing: 0.18em;
@@ -550,7 +586,7 @@ section {
 .event-poster h3 {
   color: #ffffff;
   font-size: 2.2rem;
-  margin: 14px 0 12px;
+  margin: 10px 0 12px;
 }
 
 .event-poster .meta {
@@ -902,6 +938,9 @@ footer .brand {
   color: #ffffff;
   font-size: 1.3rem;
   margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 footer p {
@@ -1065,5 +1104,9 @@ footer li a:hover {
   }
   .heritage .links {
     width: 100%;
+  }
+  .hero-brand-wrap {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
