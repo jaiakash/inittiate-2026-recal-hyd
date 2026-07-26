@@ -19,28 +19,50 @@ export function showToast(message) {
   }, 4000);
 }
 
-// Render Alumni Spotlights
+// Render Alumni Spotlights (Faces of the Network)
 function renderSpotlights() {
   const container = document.getElementById('spotlights-grid');
   if (!container) return;
   
   container.innerHTML = alumniSpotlights.map(story => `
-    <div class="icard">
-      <div class="avatar" style="margin-bottom: 14px; width: 48px; height: 48px; background: var(--navy); color: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 600;">
-        ${story.initials}
+    <div class="spotlight-card">
+      <div class="spotlight-thumb-wrap" data-story-id="${story.id}">
+        <img class="spotlight-thumb" src="${story.image}" alt="${story.name} - RECAL Hyderabad Poster" loading="lazy" />
+        <span class="spotlight-overlay-icon">🔍 View Poster</span>
       </div>
-      <span class="eyebrow" style="font-size: 0.68rem; margin-bottom: 6px;">${story.batch}</span>
-      <h3>${story.tagline}</h3>
-      <p style="margin: 6px 0 14px; font-weight: 600; color: var(--navy);">${story.name}</p>
-      <p>${story.role}</p>
-      <a href="#" class="read-more" data-story-id="${story.id}">Read full story →</a>
+      
+      <div class="spotlight-content">
+        <span class="spotlight-badge">${story.badge}</span>
+        <h3 class="spotlight-name">${story.name}</h3>
+        <div class="spotlight-batch">${story.degree} · ${story.batch}</div>
+        <div class="spotlight-role">${story.role}</div>
+
+        <div class="spotlight-box">
+          <span class="lbl">Brings to the table</span>
+          <b>${story.bringsToTable}</b>
+        </div>
+
+        <div class="spotlight-box">
+          <span class="lbl">Hoping to find</span>
+          <b>${story.hopingToFind}</b>
+        </div>
+
+        <div class="spotlight-quote">
+          "${story.quote}"
+        </div>
+
+        <button class="spotlight-action" data-story-id="${story.id}">
+          View Full Poster & Details →
+        </button>
+      </div>
     </div>
   `).join('');
 
-  container.querySelectorAll('.read-more').forEach(link => {
-    link.addEventListener('click', (e) => {
+  // Add click listeners to thumbnail and action button for modal lightbox
+  container.querySelectorAll('[data-story-id]').forEach(el => {
+    el.addEventListener('click', (e) => {
       e.preventDefault();
-      const storyId = link.getAttribute('data-story-id');
+      const storyId = el.getAttribute('data-story-id');
       openStoryModal(storyId);
     });
   });
@@ -82,7 +104,7 @@ function closeAllModals() {
   document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
 }
 
-// Story Reader Modal
+// Story Poster Lightbox Modal
 function openStoryModal(storyId) {
   closeAllModals();
   const story = alumniSpotlights.find(s => s.id === storyId);
@@ -95,11 +117,32 @@ function openStoryModal(storyId) {
   if (title) title.textContent = `${story.name} (${story.batch})`;
   if (body) {
     body.innerHTML = `
-      <div style="background: var(--bg); border: 1px solid var(--hair); border-radius: 12px; padding: 20px; margin-bottom: 16px;">
-        <span class="eyebrow" style="color: var(--red); font-size: 0.72rem;">${story.tagline}</span>
-        <h3 style="color: var(--navy); margin-top: 4px;">${story.role}</h3>
+      <div style="text-align: center; margin-bottom: 20px;">
+        <img src="${story.image}" alt="${story.name} Full Poster" style="width: 100%; max-height: 520px; object-fit: contain; border-radius: 12px; border: 1px solid var(--hair); background: #000;" />
       </div>
-      <p style="font-size: 1.05rem; line-height: 1.7; color: var(--ink);">${story.story}</p>
+
+      <div style="background: var(--bg); border: 1px solid var(--hair); border-radius: 12px; padding: 20px; margin-bottom: 16px;">
+        <span class="eyebrow" style="color: var(--red); font-size: 0.72rem;">${story.badge}</span>
+        <h3 style="color: var(--navy); margin-top: 4px;">${story.name} — ${story.role}</h3>
+        <p style="color: var(--gold); font-weight: 600; font-size: 0.88rem; margin-top: 4px;">${story.degree} · ${story.batch}</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+        <div style="background: var(--paper); border: 1px solid var(--hair); border-radius: 8px; padding: 12px;">
+          <span style="font-size: 0.68rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; display: block;">Brings to the table</span>
+          <b style="color: var(--navy); font-size: 0.95rem;">${story.bringsToTable}</b>
+        </div>
+        <div style="background: var(--paper); border: 1px solid var(--hair); border-radius: 8px; padding: 12px;">
+          <span style="font-size: 0.68rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; display: block;">Hoping to find</span>
+          <b style="color: var(--navy); font-size: 0.95rem;">${story.hopingToFind}</b>
+        </div>
+      </div>
+
+      <p style="font-style: italic; color: #4a4634; border-left: 3px solid var(--red); padding-left: 12px; margin: 0;">
+        "${story.quote}"
+      </p>
+
+      <a href="https://docs.google.com/forms/d/1KJfDBrYEYG8kIx08cXtCIjT6leWImEtrncqH2d901q4/preview" target="_blank" rel="noopener" class="btn btn-red" style="width: 100%; margin-top: 20px; text-align: center;">Register for iNITTiate 2026 →</a>
     `;
   }
 
