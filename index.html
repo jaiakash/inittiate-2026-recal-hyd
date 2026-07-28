@@ -28,7 +28,7 @@
         <a href="#about">About</a>
         <a href="#mission">Mission</a>
         <a href="#events">Events</a>
-        <a href="#stories">Stories</a>
+        <a href="#stories">Faces of the Network</a>
         <a href="#involve">Get Involved</a>
         <a href="#contact">Contact</a>
         <a href="https://docs.google.com/forms/d/1KJfDBrYEYG8kIx08cXtCIjT6leWImEtrncqH2d901q4/preview" target="_blank" rel="noopener" class="btn btn-red btn-sm">Register</a>
@@ -44,7 +44,7 @@
     <a href="#about" onclick="document.getElementById('mobile-overlay').click()">About</a>
     <a href="#mission" onclick="document.getElementById('mobile-overlay').click()">Mission & Roadmap</a>
     <a href="#events" onclick="document.getElementById('mobile-overlay').click()">Events</a>
-    <a href="#stories" onclick="document.getElementById('mobile-overlay').click()">Alumni Spotlights</a>
+    <a href="#stories" onclick="document.getElementById('mobile-overlay').click()">Faces of the Network</a>
     <a href="#involve" onclick="document.getElementById('mobile-overlay').click()">Get Involved</a>
     <a href="#contact" onclick="document.getElementById('mobile-overlay').click()">Contact</a>
     <a href="https://docs.google.com/forms/d/1KJfDBrYEYG8kIx08cXtCIjT6leWImEtrncqH2d901q4/preview" target="_blank" rel="noopener" class="btn btn-red" style="margin-top: 10px;">Register for iNITTiate 2026</a>
@@ -239,17 +239,17 @@
     </div>
   </section>
 
-  <!-- ALUMNI STORIES & SPOTLIGHTS -->
+  <!-- ALUMNI FACES OF THE NETWORK -->
   <section id="stories" style="background: var(--paper); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">Alumni Spotlights</span>
+        <span class="eyebrow">Faces of the Network</span>
         <h2>Faces of the network.</h2>
         <p>The people you'll meet — from founders and engineering leaders to the newest grads finding their feet in the city.</p>
       </div>
 
       <div class="grid-3" id="spotlights-grid">
-        <!-- Rendered via app.js -->
+        <!-- Rendered dynamically via app.js -->
       </div>
     </div>
   </section>
@@ -347,7 +347,7 @@
           <ul>
             <li><a href="#about">About</a></li>
             <li><a href="#events">Events</a></li>
-            <li><a href="#stories">Stories</a></li>
+            <li><a href="#stories">Faces of the Network</a></li>
           </ul>
         </div>
         <div>
@@ -382,6 +382,28 @@
       <button class="modal-close">✕</button>
       <h2 id="story-modal-title" style="margin-bottom: 12px; font-size: 1.8rem;"></h2>
       <div id="story-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- PASSCODE GATEWAY MODAL -->
+  <div class="modal-overlay" id="passcode-modal">
+    <div class="modal-card passcode-card">
+      <button class="modal-close" id="passcode-modal-close">✕</button>
+      <div class="passcode-header">
+        <span class="eyebrow" style="margin-bottom: 4px;">Private Access</span>
+        <h2>Enter Roster Passcode</h2>
+        <p>Enter the RECAL event passcode shared in the chapter WhatsApp group to unlock attendee profiles.</p>
+      </div>
+      <form id="passcode-form">
+        <div class="form-group">
+          <input type="password" id="passcode-input" placeholder="Enter Passcode..." autocomplete="off" required />
+          <button type="submit" class="btn btn-red">Verify & Unlock</button>
+        </div>
+        <div id="passcode-error" class="passcode-error-msg" style="display: none;"></div>
+        <small style="display: block; color: var(--muted); margin-top: 12px; font-size: 0.78rem;">
+          Hint: Default passcode is <code>inittiate2026</code>. Contact chapter admins if needed.
+        </small>
+      </form>
     </div>
   </div>
 

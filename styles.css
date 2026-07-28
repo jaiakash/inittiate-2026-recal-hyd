@@ -1110,3 +1110,263 @@ footer li a:hover {
     align-items: flex-start;
   }
 }
+
+/* Roster & Passcode Protection Styles */
+.roster-section {
+  padding: 80px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--hair);
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.roster-status-badge .badge-locked {
+  background: rgba(225, 56, 43, 0.12);
+  color: var(--red);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(225, 56, 43, 0.3);
+  letter-spacing: 0.08em;
+}
+
+.roster-status-badge .badge-unlocked {
+  background: rgba(27, 58, 94, 0.1);
+  color: var(--navy);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--hair);
+  letter-spacing: 0.08em;
+}
+
+.roster-link {
+  color: var(--red) !important;
+  font-weight: 600;
+}
+
+.roster-lock-card {
+  background: var(--paper);
+  border: 2px dashed var(--hair);
+  border-radius: 16px;
+  padding: 48px 32px;
+  text-align: center;
+  margin-top: 32px;
+}
+
+.roster-lock-card .lock-icon {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+}
+
+.roster-lock-card h3 {
+  font-size: 1.5rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.roster-lock-card p {
+  max-width: 540px;
+  margin: 0 auto 24px;
+  color: var(--muted);
+}
+
+/* Roster Controls Panel */
+.roster-controls {
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 4px 16px rgba(27, 58, 94, 0.03);
+}
+
+.search-box {
+  position: relative;
+  width: 100%;
+}
+
+.search-box .search-ico {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 16px 12px 42px;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: var(--bg);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--navy);
+  transition: all 0.2s ease;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(27, 58, 94, 0.1);
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-lbl {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pill-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pill:hover {
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.pill.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.select-input {
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--navy);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Roster Grouping Blocks */
+.roster-group-block {
+  margin-bottom: 40px;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+.group-header h3 {
+  font-size: 1.4rem;
+  color: var(--navy);
+}
+
+.group-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--red);
+  background: var(--paper);
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--hair);
+}
+
+.empty-roster-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+}
+
+.empty-roster-state .ico {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+/* Passcode Modal Styling */
+.passcode-card {
+  max-width: 440px;
+  padding: 32px;
+}
+
+.passcode-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.passcode-header h2 {
+  font-size: 1.6rem;
+}
+
+.passcode-header p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.form-group {
+  display: flex;
+  gap: 10px;
+}
+
+.form-group input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+.passcode-error-msg {
+  color: var(--red);
+  font-size: 0.82rem;
+  margin-top: 10px;
+  font-weight: 500;
+}
