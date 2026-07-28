@@ -52,28 +52,12 @@ function renderCardHTML(profile) {
         <span class="spotlight-overlay-icon">🔍 View Poster</span>
       </div>
       
-      <div class="spotlight-content">
-        <span class="spotlight-badge">${profile.badge || 'ALUMNI SPOTLIGHT'}</span>
-        <h3 class="spotlight-name">${profile.name}</h3>
-        <div class="spotlight-batch">${profile.degree} · Class of ${profile.batch}</div>
-        <div class="spotlight-role">${profile.role}</div>
+      <div class="spotlight-content" style="padding: 16px; text-align: center;">
+        <span class="spotlight-badge" style="margin-bottom: 6px;">${profile.badge || 'CONFIRMED ATTENDEE'}</span>
+        <h3 class="spotlight-name" style="margin-bottom: 12px; font-size: 1.25rem;">${profile.name}</h3>
 
-        <div class="spotlight-box">
-          <span class="lbl">Brings to the table</span>
-          <b>${profile.bringsToTable}</b>
-        </div>
-
-        <div class="spotlight-box">
-          <span class="lbl">Hoping to find</span>
-          <b>${profile.hopingToFind}</b>
-        </div>
-
-        <div class="spotlight-quote">
-          "${profile.quote}"
-        </div>
-
-        <button class="spotlight-action" data-story-id="${profile.id}">
-          View Full Poster & Details →
+        <button class="spotlight-action" data-story-id="${profile.id}" style="width: 100%; text-align: center;">
+          View Full Poster →
         </button>
       </div>
     </div>
