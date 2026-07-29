@@ -1,8 +1,7 @@
-import { registeredAttendees } from './data.js';
+import { registeredAttendees, chapterOfficeMembers } from './data.js';
 
 // DOM Initialization
 document.addEventListener('DOMContentLoaded', () => {
-  renderSpotlights();
   setupEventListeners();
 });
 
@@ -17,51 +16,6 @@ export function showToast(message) {
   setTimeout(() => {
     toast.remove();
   }, 4000);
-}
-
-// Render 3 Random Alumni Profiles on Page Refresh from Full Roster
-function renderSpotlights() {
-  const container = document.getElementById('spotlights-grid');
-  if (!container) return;
-
-  // Shuffle all registered attendees randomly
-  const shuffled = [...registeredAttendees].sort(() => 0.5 - Math.random());
-
-  // Select 3 random profiles
-  const selectedProfiles = shuffled.slice(0, 3);
-  
-  container.innerHTML = selectedProfiles.map(profile => renderCardHTML(profile)).join('');
-
-  // Add click listeners for modal lightbox
-  container.querySelectorAll('[data-story-id]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      const storyId = el.getAttribute('data-story-id');
-      openStoryModal(storyId);
-    });
-  });
-}
-
-// Card HTML Template Helper with Dynamic Image & Fallback Handling
-function renderCardHTML(profile) {
-  const imagePath = profile.image || 'images/inittiate_logo.png';
-  return `
-    <div class="spotlight-card">
-      <div class="spotlight-thumb-wrap" data-story-id="${profile.id}">
-        <img class="spotlight-thumb" src="${imagePath}" alt="${profile.name} - RECAL Poster" loading="lazy" onerror="this.onerror=null; this.src='images/inittiate_logo.png';" />
-        <span class="spotlight-overlay-icon">🔍 View Poster</span>
-      </div>
-      
-      <div class="spotlight-content" style="padding: 16px; text-align: center;">
-        <span class="spotlight-badge" style="margin-bottom: 6px;">${profile.badge || 'CONFIRMED ATTENDEE'}</span>
-        <h3 class="spotlight-name" style="margin-bottom: 12px; font-size: 1.25rem;">${profile.name}</h3>
-
-        <button class="spotlight-action" data-story-id="${profile.id}" style="width: 100%; text-align: center;">
-          View Full Poster →
-        </button>
-      </div>
-    </div>
-  `;
 }
 
 // Setup Global Event Listeners
@@ -93,6 +47,74 @@ function setupEventListeners() {
       }
     });
   });
+
+  setupPosterGallery();
+}
+
+function setupPosterGallery() {
+  const posterCards = document.querySelectorAll('#main-posters-grid .poster-card');
+  const lightboxModal = document.getElementById('poster-lightbox');
+  const lightboxClose = document.getElementById('poster-modal-close');
+  const lightboxImg = document.getElementById('poster-modal-img');
+
+  // Carousel Prev / Next Buttons
+  const carouselGrid = document.getElementById('main-posters-grid');
+  const prevBtn = document.getElementById('carousel-prev-btn');
+  const nextBtn = document.getElementById('carousel-next-btn');
+
+  if (carouselGrid && prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      carouselGrid.scrollBy({ left: -carouselGrid.clientWidth, behavior: 'smooth' });
+    });
+    nextBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      carouselGrid.scrollBy({ left: carouselGrid.clientWidth, behavior: 'smooth' });
+    });
+  }
+
+  // View Full Image button + card click opens lightbox
+  posterCards.forEach(card => {
+    const openLightbox = (e) => {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const imgSrc = card.getAttribute('data-img');
+      if (lightboxImg && imgSrc) {
+        lightboxImg.src = imgSrc;
+      }
+      if (lightboxModal) {
+        lightboxModal.classList.add('active');
+      }
+    };
+
+    const viewBtn = card.querySelector('.view-full-btn');
+    if (viewBtn) {
+      viewBtn.addEventListener('click', openLightbox);
+    }
+
+    card.addEventListener('click', openLightbox);
+  });
+
+  // Close Lightbox Modal
+  if (lightboxClose && lightboxModal) {
+    lightboxClose.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      lightboxModal.classList.remove('active');
+    });
+  }
+
+  if (lightboxModal) {
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal || e.target.classList.contains('poster-lightbox-content') || e.target.classList.contains('poster-lightbox-img-wrap')) {
+        lightboxModal.classList.remove('active');
+      }
+    });
+  }
 }
 
 // Modal Handlers

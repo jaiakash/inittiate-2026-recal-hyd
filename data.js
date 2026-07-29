@@ -498,19 +498,232 @@ export const registeredAttendees = [
     isSpotlight: false
   },
   {
-    id: "santhana",
-    name: "Santhana",
-    degree: "B.E. Electrical & Electronics",
+    id: "ravichandran-rajagopal",
+    name: "Ravichandran Rajagopal",
+    degree: "B.E",
     batch: "1984",
     decade: "1980s",
-    dept: "EEE",
-    badge: "VETERAN ALUMNI",
-    role: "Executive Director, Power Grid Advisory",
-    quote: "Looking forward to welcoming the newest batches!",
-    bringsToTable: "Power grid engineering & Energy strategy",
-    hopingToFind: "Reconnecting with batchmates & seniors",
-    image: "images/profile/34_Feat_Santhana_Sq.png",
-    isSpotlight: false
+    dept: "Other",
+    badge: "VICE PRESIDENT",
+    role: "Vice President, RECAL Hyderabad",
+    quote: "Glad to serve the RECAL Hyderabad chapter.",
+    bringsToTable: "Executive leadership & mentorship",
+    hopingToFind: "Connecting with alumni across generations",
+    image: "images/profile/29_Feat_Ravichandran_Sq.png",
+    isSpotlight: true
+  },
+  {
+    id: "durai",
+    name: "Durai Praveen (DP)",
+    degree: "B.Tech",
+    batch: "2010",
+    decade: "2010s",
+    dept: "Civil",
+    badge: "GENERAL SECRETARY",
+    role: "General Secretary, RECAL Hyderabad",
+    quote: "Looking forward to building a strong chapter in Hyderabad.",
+    bringsToTable: "Chapter coordination & community building",
+    hopingToFind: "Connecting with all alumni batches",
+    image: "images/profile/7_Feat_Durai_Sq.png",
+    isSpotlight: true
+  },
+  {
+    id: "akash",
+    name: "Akash Jaiswal",
+    degree: "B.Tech",
+    batch: "2024",
+    decade: "2020s",
+    dept: "Other",
+    badge: "JOINT SECRETARY",
+    role: "Joint Secretary, RECAL Hyderabad",
+    quote: "Excited to serve as Joint Secretary for RECAL Hyderabad!",
+    bringsToTable: "Event execution & young alumni outreach",
+    hopingToFind: "Mentorship & community collaboration",
+    image: "images/profile/26_Feat_Akash_Sq.png",
+    isSpotlight: true
+  }
+];
+
+// Export chapter office members list
+export const chapterOfficeMembers = [
+  {
+    role: "President",
+    name: "Nishant Killedar",
+    gradYear: "1999",
+    degree: "B.E",
+    badge: "PRESIDENT",
+    image: "images/office-bearers/Nishant.png",
+    id: "nishant-killedar"
+  },
+  {
+    role: "Vice President",
+    name: "Shantimohan",
+    gradYear: "1974",
+    degree: "B.E",
+    badge: "VICE PRESIDENT",
+    image: "images/office-bearers/Shantimohan .png",
+    id: "shantimohan-elchuri"
+  },
+  {
+    role: "Vice President",
+    name: "Ravichandran Rajagopal",
+    gradYear: "1984",
+    degree: "B.E",
+    badge: "VICE PRESIDENT",
+    image: "images/office-bearers/Ravichandran.png",
+    id: "ravichandran-rajagopal"
+  },
+  {
+    role: "General Secretary",
+    name: "Durai Praveen (DP)",
+    gradYear: "2010",
+    degree: "B.Tech",
+    badge: "GENERAL SECRETARY",
+    image: "images/office-bearers/Durai.png",
+    id: "durai"
+  },
+  {
+    role: "Treasurer",
+    name: "Vignesh Kadirvel",
+    gradYear: "1999",
+    degree: "B.E",
+    badge: "TREASURER",
+    image: "images/office-bearers/Vignesh.png",
+    id: "vignesh-kadirvel"
+  },
+  {
+    role: "Joint Secretary",
+    name: "Arpita Gupta",
+    gradYear: "2021",
+    degree: "PhD",
+    badge: "JOINT SECRETARY",
+    image: "images/office-bearers/Arpita.png",
+    id: "dr-arpita-gupta"
+  },
+  {
+    role: "Joint Secretary",
+    name: "Akash Jaiswal",
+    gradYear: "2024",
+    degree: "B.Tech",
+    badge: "JOINT SECRETARY",
+    image: "images/office-bearers/Akash.png",
+    id: "akash"
+  }
+];
+
+// Export campaign & event posters list from images/posters/
+export const eventPosters = [
+  {
+    id: "poster-final",
+    title: "iNITTiate 2026 — Official Flagship Poster",
+    category: "Flagship",
+    image: "images/posters/iNITTiate_2026_Poster_Final.png",
+    description: "Official full poster for iNITTiate 2026 RECAL Hyderabad flagship evening."
+  },
+  {
+    id: "square-final",
+    title: "iNITTiate 2026 — Square Seal Banner",
+    category: "Flagship",
+    image: "images/posters/iNITTiate_2026_Square_Final.png",
+    description: "Official square emblem and event seal artwork."
+  },
+  {
+    id: "venue-location",
+    title: "Venue & Access Map — Jubilee Hills",
+    category: "Venue & Agenda",
+    image: "images/posters/iNITTiate_2026_Venue_Location.png",
+    description: "Ananda Roof Top Hall, Jubilee Hills International Centre location map."
+  },
+  {
+    id: "venue-wireframe",
+    title: "Venue Floor Plan & Layout",
+    category: "Venue & Agenda",
+    image: "images/posters/Venue_Wireframe.png",
+    description: "Cocktail layout, batch corners, and main stage plan."
+  },
+  {
+    id: "agenda-informal",
+    title: "Evening Agenda — Informal Mixer",
+    category: "Venue & Agenda",
+    image: "images/posters/Agenda_Informal.png",
+    description: "Schedule and flow of the alumni evening."
+  },
+  {
+    id: "agenda-noagenda",
+    title: "No Agenda — Just Your People",
+    category: "Venue & Agenda",
+    image: "images/posters/Agenda_NoAgenda.png",
+    description: "Key themes and networking format for the event."
+  },
+  {
+    id: "cohort-pioneers",
+    title: "Cohort Spotlight — Pioneers (1970s–1980s)",
+    category: "Cohorts",
+    image: "images/posters/Cohort_Pioneers.png",
+    description: "Spotlight poster celebrating senior REC alumni batches."
+  },
+  {
+    id: "cohort-builders",
+    title: "Cohort Spotlight — Growth & Tech Leaders (1990s–2000s)",
+    category: "Cohorts",
+    image: "images/posters/Cohort_Builders.png",
+    description: "Spotlight poster celebrating mid-career engineering leaders."
+  },
+  {
+    id: "cohort-recentgrads",
+    title: "Cohort Spotlight — Newest Grads (2010s–2020s)",
+    category: "Cohorts",
+    image: "images/posters/Cohort_RecentGrads.png",
+    description: "Welcoming the newest batches arriving in Hyderabad."
+  },
+  {
+    id: "community-update",
+    title: "Community Growth & Roster Update",
+    category: "Updates & Media",
+    image: "images/posters/iNITTiate_2026_Community_Update.png",
+    description: "Chapter milestone update on alumni registrations."
+  },
+  {
+    id: "followup-momentum",
+    title: "Chapter Momentum & RSVP Track",
+    category: "Updates & Media",
+    image: "images/posters/iNITTiate_2026_Followup_Momentum.png",
+    description: "Batch participation stats and venue countdown."
+  },
+  {
+    id: "the-room",
+    title: "The Room — Gathering Every Generation",
+    category: "Updates & Media",
+    image: "images/posters/iNITTiate_2026_The_Room.png",
+    description: "Highlighting alumni from 1974 to 2026 under one roof."
+  },
+  {
+    id: "update-11days",
+    title: "11 Days Countdown Banner",
+    category: "Updates & Media",
+    image: "images/posters/iNITTiate_2026_Update_11Days.png",
+    description: "Countdown reminder poster for the chapter gathering."
+  },
+  {
+    id: "update-internal",
+    title: "Chapter Committee Briefing",
+    category: "Updates & Media",
+    image: "images/posters/iNITTiate_2026_Update_Internal.png",
+    description: "Event logistics and volunteer team announcement."
+  },
+  {
+    id: "linkedin-banner",
+    title: "Official LinkedIn Banner",
+    category: "Updates & Media",
+    image: "images/posters/iNITTiate_2026_LinkedIn.png",
+    description: "Social media announcement graphics for LinkedIn."
+  },
+  {
+    id: "update-linkedin",
+    title: "LinkedIn Community Post Graphic",
+    category: "Updates & Media",
+    image: "images/posters/iNITTiate_2026_Update_LinkedIn.png",
+    description: "Social update creative for alumni network feeds."
   }
 ];
 
