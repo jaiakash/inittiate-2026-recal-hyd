@@ -2,50 +2,54 @@
 
 Official website for the **RECAL Hyderabad chapter** (Regional Engineering College & NIT Trichy Alumni Association in Hyderabad).
 
+Built with React + Vite.
+
 ## Project Structure
 
 ```
 .
-├── index.html        # Main HTML structure
-├── styles.css        # Vanilla CSS design system & responsive layout
-├── app.js            # Interactive logic & mobile menu navigation
-├── data.js           # Data store (Alumni Spotlights, Events)
-├── .gitignore        # Git ignore rules
-└── .github/
-    └── workflows/
-        └── deploy.yml # Automated GitHub Pages deployment workflow
+├── index.html              # Vite entry HTML
+├── styles.css               # Design system & responsive layout
+├── src/
+│   ├── main.jsx              # React entry point
+│   ├── App.jsx                # Root component / page composition
+│   ├── data.js                 # Data store (attendees, office members, posters, event details)
+│   └── components/              # Page sections (Attendees, Posters, OfficeMembers, etc.)
+├── public/
+│   └── images/                # Static images, copied as-is into the production build
+├── assets/
+│   └── form.xlsx              # RSVP form export — source of truth for attendee data
+├── scripts/
+│   └── sync_attendees.py       # Regenerates src/data.js's attendee list from form.xlsx
+└── .github/workflows/deploy.yml # Builds and deploys to GitHub Pages on push
 ```
-
-## How to Host on GitHub Pages
-
-### Option 1: Automatic via GitHub Actions (Recommended)
-
-1. Push your code to GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit for RECAL Hyderabad website"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-   git push -u origin main
-   ```
-2. Go to your Repository Settings on GitHub:
-   - Go to **Settings** $\rightarrow$ **Pages**
-   - Under **Build and deployment** $\rightarrow$ **Source**, select **GitHub Actions**
-3. The site will automatically deploy whenever you push changes to `main`!
-
-### Option 2: Direct GitHub Pages Source
-
-1. Go to **Settings** $\rightarrow$ **Pages** in your repository.
-2. Under **Source**, select **Deploy from a branch**.
-3. Choose `main` branch and `/ (root)` folder, then click **Save**.
-
----
 
 ## Local Development
 
-To run locally without a build tool:
 ```bash
-python3 -m http.server 8080
+npm install
+npm run dev
 ```
-Open `http://localhost:8080` in your web browser.
+
+Open `http://localhost:5173`.
+
+## Build
+
+```bash
+npm run build     # outputs to dist/
+npm run preview   # serve the production build locally to sanity-check it
+```
+
+## Updating the attendee list
+
+`assets/form.xlsx` (the RSVP Google Form export) is the source of truth for the "Who's Attending" section. Whenever it's updated with new or edited RSVPs, regenerate the site's data with:
+
+```bash
+python3 scripts/sync_attendees.py
+```
+
+Just re-run `python3 scripts/sync_attendees.py` after updating `assets/form.xlsx` — it's idempotent and preserves the office-bearer badges/roles/photos.
+
+## Deployment
+
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which installs dependencies, runs `npm run build`, and publishes `dist/` to GitHub Pages via GitHub Actions. In the repo's **Settings → Pages**, the source must be set to **GitHub Actions** (not "Deploy from a branch").

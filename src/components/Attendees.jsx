@@ -1,25 +1,43 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { registeredAttendees } from '../data.js';
+
+const PAGE_SIZE = 12;
 
 export default function Attendees({ onSelectAttendee }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDecade, setSelectedDecade] = useState('all');
+  const [selectedBatch, setSelectedBatch] = useState('all');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  const batches = useMemo(() => {
+    const years = new Set(registeredAttendees.map(item => item.batch));
+    return Array.from(years).sort((a, b) => b.localeCompare(a));
+  }, []);
 
   const filteredAttendees = useMemo(() => {
     const query = searchQuery.toLowerCase().trim();
     return registeredAttendees.filter(item => {
       const matchDecade = selectedDecade === 'all' || item.decade === selectedDecade;
-      const matchQuery = !query || 
+      const matchBatch = selectedBatch === 'all' || item.batch === selectedBatch;
+      const matchQuery = !query ||
         item.name.toLowerCase().includes(query) ||
         (item.role && item.role.toLowerCase().includes(query)) ||
         (item.batch && item.batch.includes(query)) ||
         (item.dept && item.dept.toLowerCase().includes(query)) ||
         (item.degree && item.degree.toLowerCase().includes(query)) ||
         (item.quote && item.quote.toLowerCase().includes(query));
-      
-      return matchDecade && matchQuery;
+
+      return matchDecade && matchBatch && matchQuery;
     });
-  }, [searchQuery, selectedDecade]);
+  }, [searchQuery, selectedDecade, selectedBatch]);
+
+  // Reset pagination whenever the active filters change
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [searchQuery, selectedDecade, selectedBatch]);
+
+  const visibleAttendees = filteredAttendees.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredAttendees.length;
 
   const decades = ['all', '1970s', '1980s', '1990s', '2000s', '2010s', '2020s'];
 
@@ -59,7 +77,7 @@ export default function Attendees({ onSelectAttendee }) {
 
           <div className="decade-filter-chips">
             {decades.map(dec => (
-              <button 
+              <button
                 key={dec}
                 className={`chip ${selectedDecade === dec ? 'active' : ''}`}
                 onClick={() => setSelectedDecade(dec)}
@@ -68,12 +86,28 @@ export default function Attendees({ onSelectAttendee }) {
               </button>
             ))}
           </div>
+
+          <select
+            className="batch-year-select"
+            value={selectedBatch}
+            onChange={(e) => setSelectedBatch(e.target.value)}
+            aria-label="Filter by exact graduation year"
+          >
+            <option value="all">Any Graduation Year</option>
+            {batches.map(year => (
+              <option key={year} value={year}>Class of {year}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="attendee-results-meta">
+          Showing {visibleAttendees.length} of {filteredAttendees.length} attendee{filteredAttendees.length === 1 ? '' : 's'}
         </div>
 
         {/* Attendees Grid */}
         {filteredAttendees.length > 0 ? (
           <div className="attendees-grid">
-            {filteredAttendees.map(item => {
+            {visibleAttendees.map(item => {
               const initials = item.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
               const linkedinUrl = item.linkedin || `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(item.name + ' NIT Trichy')}`;
               
@@ -136,11 +170,22 @@ export default function Attendees({ onSelectAttendee }) {
             <div className="empty-icon">🔍</div>
             <h3>No registered attendees found</h3>
             <p>Try searching for another batch, department, or keyword.</p>
-            <button 
-              className="btn btn-ghost btn-sm" 
-              onClick={() => { setSearchQuery(''); setSelectedDecade('all'); }}
+            <button
+              className="btn btn-ghost btn-sm"
+              onClick={() => { setSearchQuery(''); setSelectedDecade('all'); setSelectedBatch('all'); }}
             >
               Show All Attendees
+            </button>
+          </div>
+        )}
+
+        {hasMore && (
+          <div className="attendees-load-more">
+            <button
+              className="btn btn-ghost"
+              onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
+            >
+              Show More ({filteredAttendees.length - visibleAttendees.length} remaining)
             </button>
           </div>
         )}

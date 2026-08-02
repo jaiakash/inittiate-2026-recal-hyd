@@ -1680,6 +1680,7 @@ footer li a:hover {
     color: var(--navy);
     font-size: 1.3rem;
   }
+}
 
 /* Office Members Pair Grid Layout */
 .officers-pairs-container {
@@ -1771,6 +1772,23 @@ footer li a:hover {
   font-size: 0.82rem;
   color: var(--muted);
   font-weight: 500;
+}
+
+.officer-linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0A66C2;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 14px;
+  margin-top: 10px;
+}
+
+.officer-linkedin-link:hover {
+  background: #084d94;
 }
 
 /* ============================
@@ -2046,13 +2064,6 @@ footer li a:hover {
 
 .poster-lightbox-body {
   padding: 24px;
-}  font-weight: 500;
-}
-
-.officer-details {
-  font-size: 0.82rem;
-  color: var(--muted);
-  font-weight: 500;
 }
 
 @media (max-width: 840px) {
@@ -2230,6 +2241,36 @@ footer li a:hover {
   background: var(--navy);
   color: #ffffff;
   border-color: var(--navy);
+}
+
+.batch-year-select {
+  align-self: flex-start;
+  padding: 8px 14px;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 20px;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.batch-year-select:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+.attendee-results-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.attendees-load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
 }
 
 /* ATTENDEES GRID & CARDS */

@@ -1,15 +1,38 @@
 import React from 'react';
+import { chapterOfficeMembers } from '../data.js';
+
+function OfficerCard({ officer }) {
+  const linkedinUrl = officer.linkedin || `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(officer.name + ' NIT Trichy')}`;
+
+  return (
+    <div className="officer-card">
+      <img className="officer-avatar" src={officer.image} alt={officer.name} loading="lazy" />
+      <span className="officer-role">{officer.badge}</span>
+      <h3 className="officer-name">{officer.name}</h3>
+      <p className="officer-details">Class of {officer.gradYear} · {officer.degree}</p>
+      <a
+        href={linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="officer-linkedin-link"
+        title={`Connect with ${officer.name} on LinkedIn`}
+      >
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.75a1.46 1.46 0 1 0 0 2.92 1.46 1.46 0 0 0 0-2.92z"/>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  );
+}
 
 export default function OfficeMembers() {
-  const officers = [
-    { name: 'Nishant Killedar', role: 'PRESIDENT', details: 'Class of 1999 · B.E', img: 'images/office-bearers/Nishant.png' },
-    { name: 'Durai Praveen (DP)', role: 'GENERAL SECRETARY', details: 'Class of 2010 · B.Tech', img: 'images/office-bearers/Durai.png' },
-    { name: 'Shantimohan', role: 'VICE PRESIDENT', details: 'Class of 1974 · B.E', img: 'images/office-bearers/Shantimohan .png' },
-    { name: 'Vignesh Kadirvel', role: 'TREASURER', details: 'Class of 1999 · B.E', img: 'images/office-bearers/Vignesh.png' },
-    { name: 'Ravichandran Rajagopal', role: 'VICE PRESIDENT', details: 'Class of 1984 · B.E', img: 'images/office-bearers/Ravichandran.png' },
-    { name: 'Arpita Gupta', role: 'JOINT SECRETARY', details: 'Class of 2021 · PhD', img: 'images/office-bearers/Arpita.png' },
-    { name: 'Akash Jaiswal', role: 'JOINT SECRETARY', details: 'Class of 2024 · B.Tech', img: 'images/office-bearers/Akash.png' },
+  const rows = [
+    chapterOfficeMembers.slice(0, 2),
+    chapterOfficeMembers.slice(2, 4),
+    chapterOfficeMembers.slice(4, 6),
   ];
+  const lastRow = chapterOfficeMembers.slice(6);
 
   return (
     <section id="stories" style={{ background: 'var(--paper)', borderTop: '1px solid var(--hair)', borderBottom: '1px solid var(--hair)' }}>
@@ -21,59 +44,17 @@ export default function OfficeMembers() {
         </div>
 
         <div className="officers-pairs-container" id="spotlights-grid">
-          <div className="officers-pair-row">
-            <div className="officer-card">
-              <img className="officer-avatar" src={officers[0].img} alt={officers[0].name} loading="lazy" />
-              <span className="officer-role">{officers[0].role}</span>
-              <h3 className="officer-name">{officers[0].name}</h3>
-              <p className="officer-details">{officers[0].details}</p>
+          {rows.map((row, i) => (
+            <div className="officers-pair-row" key={i}>
+              {row.map(officer => <OfficerCard key={officer.id} officer={officer} />)}
             </div>
-            <div className="officer-card">
-              <img className="officer-avatar" src={officers[1].img} alt={officers[1].name} loading="lazy" />
-              <span className="officer-role">{officers[1].role}</span>
-              <h3 className="officer-name">{officers[1].name}</h3>
-              <p className="officer-details">{officers[1].details}</p>
-            </div>
-          </div>
+          ))}
 
-          <div className="officers-pair-row">
-            <div className="officer-card">
-              <img className="officer-avatar" src={officers[2].img} alt={officers[2].name} loading="lazy" />
-              <span className="officer-role">{officers[2].role}</span>
-              <h3 className="officer-name">{officers[2].name}</h3>
-              <p className="officer-details">{officers[2].details}</p>
+          {lastRow.length > 0 && (
+            <div className="officers-single-row">
+              {lastRow.map(officer => <OfficerCard key={officer.id} officer={officer} />)}
             </div>
-            <div className="officer-card">
-              <img className="officer-avatar" src={officers[3].img} alt={officers[3].name} loading="lazy" />
-              <span className="officer-role">{officers[3].role}</span>
-              <h3 className="officer-name">{officers[3].name}</h3>
-              <p className="officer-details">{officers[3].details}</p>
-            </div>
-          </div>
-
-          <div className="officers-pair-row">
-            <div className="officer-card">
-              <img className="officer-avatar" src={officers[4].img} alt={officers[4].name} loading="lazy" />
-              <span className="officer-role">{officers[4].role}</span>
-              <h3 className="officer-name">{officers[4].name}</h3>
-              <p className="officer-details">{officers[4].details}</p>
-            </div>
-            <div className="officer-card">
-              <img className="officer-avatar" src={officers[5].img} alt={officers[5].name} loading="lazy" />
-              <span className="officer-role">{officers[5].role}</span>
-              <h3 className="officer-name">{officers[5].name}</h3>
-              <p className="officer-details">{officers[5].details}</p>
-            </div>
-          </div>
-
-          <div className="officers-single-row">
-            <div className="officer-card">
-              <img className="officer-avatar" src={officers[6].img} alt={officers[6].name} loading="lazy" />
-              <span className="officer-role">{officers[6].role}</span>
-              <h3 className="officer-name">{officers[6].name}</h3>
-              <p className="officer-details">{officers[6].details}</p>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
