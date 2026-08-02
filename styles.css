@@ -2077,3 +2077,342 @@ footer li a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   REGISTERED ATTENDEES / WHO'S ATTENDING SECTION STYLES
+   ========================================================================== */
+
+.nav-count-badge {
+  background: var(--red);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.attendees-section {
+  padding: 80px 0;
+  background: var(--paper);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.head-with-badge {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.attendee-stats-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy-deep);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 30px;
+  border: 1px solid var(--gold);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(27, 58, 94, 0.15);
+}
+
+.attendee-stats-pill .pulse-dot {
+  width: 9px;
+  height: 9px;
+  background: #10B981;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.attendee-controls {
+  margin-top: 32px;
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.search-box-wrap {
+  position: relative;
+  max-width: 520px;
+  width: 100%;
+}
+
+.search-box-wrap .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-box-wrap input {
+  width: 100%;
+  padding: 12px 38px 12px 42px;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  color: var(--navy);
+  transition: all 0.2s ease;
+}
+
+.search-box-wrap input:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(27, 58, 94, 0.1);
+  background: #ffffff;
+}
+
+.search-box-wrap .clear-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.decade-filter-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.decade-filter-chips .chip {
+  background: var(--bg);
+  color: var(--navy);
+  border: 1px solid var(--hair);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: var(--sans);
+}
+
+.decade-filter-chips .chip:hover {
+  background: var(--navy-deep);
+  color: #ffffff;
+}
+
+.decade-filter-chips .chip.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+/* ATTENDEES GRID & CARDS */
+
+.attendees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.attendee-card {
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  position: relative;
+}
+
+.attendee-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(27, 58, 94, 0.1);
+  border-color: rgba(27, 58, 94, 0.35);
+  background: #ffffff;
+}
+
+.attendee-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.attendee-avatar-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  background: var(--navy-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.attendee-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-initials {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.attendee-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  background: rgba(225, 56, 43, 0.08);
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(225, 56, 43, 0.2);
+}
+
+.attendee-card-body {
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.attendee-name {
+  font-size: 1.18rem;
+  color: var(--navy);
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.attendee-sub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.attendee-role {
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.attendee-quote {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--muted);
+  border-left: 2px solid var(--red);
+  padding-left: 10px;
+  margin: 8px 0 0 0;
+  line-height: 1.38;
+}
+
+.attendee-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair-soft);
+}
+
+.attendee-linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0A66C2;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 18px;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 6px rgba(10, 102, 194, 0.25);
+}
+
+.attendee-linkedin-link:hover {
+  background: #084e96;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(10, 102, 194, 0.35);
+}
+
+.attendee-card-details-btn {
+  background: transparent;
+  border: 1.5px solid var(--hair);
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: var(--sans);
+}
+
+.attendee-card-details-btn:hover {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.attendees-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--bg);
+  border: 1px dashed var(--hair);
+  border-radius: 16px;
+  margin-top: 20px;
+}
+
+.attendees-empty-state .empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  opacity: 0.7;
+}
+
+.attendees-empty-state h3 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.attendees-empty-state p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}
+
