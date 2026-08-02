@@ -33,7 +33,11 @@ jobs:
         run: npm ci
 
       - name: Build
+        # GitHub Pages serves this repo from the /recal-hyd-website/ subpath,
+        # unlike Vercel which serves it from the root. See vite.config.js.
         run: npm run build
+        env:
+          VITE_BASE: /recal-hyd-website/
 
       - name: Add .nojekyll
         run: touch dist/.nojekyll
