@@ -42,9 +42,11 @@ export default function AttendeeModal({ attendee, onClose }) {
             </div>
           </div>
 
-          <p style={{ fontStyle: 'italic', color: '#4a4634', borderLeft: '3px solid var(--red)', paddingLeft: '12px', margin: '0 0 16px 0' }}>
-            "{attendee.quote}"
-          </p>
+          {attendee.quote && (
+            <p style={{ fontStyle: 'italic', color: '#4a4634', borderLeft: '3px solid var(--red)', paddingLeft: '12px', margin: '0 0 16px 0' }}>
+              "{attendee.quote}"
+            </p>
+          )}
 
           <a 
             href={linkedinUrl} 

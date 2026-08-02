@@ -130,7 +130,14 @@ export default function Attendees({ onSelectAttendee }) {
                     <h3 className="attendee-name">{item.name}</h3>
                     <div className="attendee-sub">{item.degree || 'B.Tech'} · Class of {item.batch}</div>
                     <div className="attendee-role">{item.role || 'Alumni'}</div>
-                    {item.quote && <p className="attendee-quote">"{item.quote}"</p>}
+                    {item.quote ? (
+                      <p className="attendee-quote">"{item.quote}"</p>
+                    ) : item.hopingToFind ? (
+                      <p className="attendee-seeking">
+                        <span className="seeking-label">Hoping to find</span>
+                        {item.hopingToFind}
+                      </p>
+                    ) : null}
                   </div>
 
                   <div className="attendee-card-footer">

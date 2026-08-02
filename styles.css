@@ -2470,6 +2470,27 @@ footer li a:hover {
   line-height: 1.38;
 }
 
+/* Shown instead of the quote when the attendee left the free-text question
+   blank -- their "hoping to find" answer, labelled rather than quoted. */
+.attendee-seeking {
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-left: 2px solid var(--gold);
+  padding-left: 10px;
+  margin: 8px 0 0 0;
+  line-height: 1.38;
+}
+
+.attendee-seeking .seeking-label {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 2px;
+}
+
 .attendee-card-footer {
   display: flex;
   align-items: center;

@@ -145,7 +145,11 @@ LOCAL_AVATAR_IDS = {
     "shravan-kumar-a", "santhana-selvan",
 }
 
-DEFAULT_QUOTE = "Looking forward to meeting fellow NITTians at iNITTiate 2026!"
+# Most respondents leave the free-text "Anything else..." question blank, so
+# filling it with a canned sentence made ~2/3 of the cards read identically.
+# The quote is now left empty when unanswered and the card falls back to the
+# person's "One thing you are hoping to find?" answer instead, which is real
+# data and actually differs between people.
 DEFAULT_BRINGS_TO_TABLE = "Industry experience & networking"
 DEFAULT_HOPING_TO_FIND = "Reconnecting with batchmates & Trichy alumni"
 
@@ -324,7 +328,7 @@ def parse_attendees(rows):
         decade = decade_for_batch(batch)
         linkedin = normalize_linkedin(cell(row, cols["linkedin"]))
 
-        quote = cell(row, cols["quote"]) or DEFAULT_QUOTE
+        quote = cell(row, cols["quote"])
         brings_to_table = cell(row, cols["brings_to_table"]) or DEFAULT_BRINGS_TO_TABLE
         hoping_to_find = cell(row, cols["hoping_to_find"]) or DEFAULT_HOPING_TO_FIND
 

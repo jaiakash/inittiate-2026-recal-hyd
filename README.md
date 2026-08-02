@@ -6,7 +6,7 @@ Built with React + Vite.
 
 ## Project Structure
 
-```
+```text
 .
 ├── index.html              # Vite entry HTML
 ├── styles.css               # Design system & responsive layout
@@ -39,10 +39,23 @@ The site has three routes, handled client-side by React Router:
 | `/attendee` | Full attendee roster, fully expanded (no pagination), with search + batch filters |
 | `/posters` | Full poster gallery as a grid, with the lightbox viewer |
 
-Two things make this work on GitHub Pages, which serves only static files:
+Because these are client-side routes on static hosts, each host needs a way to serve `index.html` for a path that isn't a real file — otherwise deep links and refreshes 404:
 
-- **`public/404.html`** — GH Pages has no server-side rewrite, so a direct visit to `/attendee` would 404. It serves `404.html` instead, which re-encodes the path and redirects to `index.html`; a small script in `index.html` restores the clean URL before the app mounts. Without this, deep links and page refreshes break.
-- **`base` in `vite.config.js`** — set to the project-pages subpath (`/recal-hyd-website/`) for builds, `/` in dev. If the repo is renamed, or the site moves to a custom domain or a user/org page, **update `GH_PAGES_BASE` in `vite.config.js`** (use `/` for a custom domain). Image paths go through `src/utils/asset.js` so they resolve correctly from any route depth.
+- **Vercel** — `vercel.json` rewrites everything to `/index.html`. Real files (assets, images) still win, since Vercel checks the filesystem before applying rewrites.
+- **GitHub Pages** — has no rewrite support at all, so `public/404.html` stands in: it re-encodes the requested path and redirects to `index.html`, and a small script in `index.html` restores the clean URL before the app mounts.
+
+### Base path — important when adding a host
+
+The two hosts serve the site from **different paths**, so the build's base path can't be hardcoded:
+
+| Host | URL | Base |
+| --- | --- | --- |
+| Vercel | `https://inittiate-2026-recal-hyd.vercel.app/` | `/` |
+| GitHub Pages | `https://jaiakash.github.io/recal-hyd-website/` | `/recal-hyd-website/` |
+
+`vite.config.js` defaults the base to `/` (correct for Vercel and local dev) and reads an optional `VITE_BASE` override, which `.github/workflows/deploy.yml` sets to `/recal-hyd-website/` for the Pages build only.
+
+If you add another host or rename the repo, set `VITE_BASE` in that host's build settings — don't hardcode it in `vite.config.js`. Getting this wrong makes the site load a **blank page**, because the JS/CSS 404 and the app never mounts. Image paths go through `src/utils/asset.js` so they follow the base automatically from any route depth.
 
 ## Local Development
 
