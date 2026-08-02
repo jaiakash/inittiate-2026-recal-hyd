@@ -239,6 +239,19 @@ def cell(row, idx):
     return row[idx].strip() if row[idx] else ""
 
 
+# Answers people type to skip an optional free-text question. Rendering these
+# verbatim puts a quote like "-" on their card, so treat them as unanswered.
+FILLER_ANSWERS = {"-", "--", ".", "na", "n/a", "nil", "none", "nothing", "no", "nope", "x"}
+
+
+def free_text(row, idx):
+    """A free-text answer, with skip-placeholders normalized to empty."""
+    value = cell(row, idx)
+    if value.strip(" .").lower() in FILLER_ANSWERS:
+        return ""
+    return value
+
+
 def normalize_dept(raw):
     return DEPT_MAP.get(raw.strip().lower(), "Other")
 
@@ -328,9 +341,9 @@ def parse_attendees(rows):
         decade = decade_for_batch(batch)
         linkedin = normalize_linkedin(cell(row, cols["linkedin"]))
 
-        quote = cell(row, cols["quote"])
-        brings_to_table = cell(row, cols["brings_to_table"]) or DEFAULT_BRINGS_TO_TABLE
-        hoping_to_find = cell(row, cols["hoping_to_find"]) or DEFAULT_HOPING_TO_FIND
+        quote = free_text(row, cols["quote"])
+        brings_to_table = free_text(row, cols["brings_to_table"]) or DEFAULT_BRINGS_TO_TABLE
+        hoping_to_find = free_text(row, cols["hoping_to_find"]) or DEFAULT_HOPING_TO_FIND
 
         if aid in LOCAL_AVATAR_IDS:
             image = f"images/avatars/{aid}.jpg"

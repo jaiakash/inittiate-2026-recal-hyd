@@ -43,7 +43,7 @@ export const registeredAttendees = [
     badge: "JOINT SECRETARY",
     role: "Joint Secretary, RECAL Hyderabad · Head of CSE, KL University",
     linkedin: "https://www.linkedin.com/in/arpitagupta2302?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-    quote: "-",
+    quote: "",
     bringsToTable: "Technical guidance & industry insights",
     hopingToFind: "Hiring opportunities",
     image: "images/office-bearers/Arpita.png",
