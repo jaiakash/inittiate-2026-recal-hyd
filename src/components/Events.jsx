@@ -1,4 +1,5 @@
 import React from 'react';
+import { asset } from '../utils/asset.js';
 
 export default function Events() {
   return (
@@ -14,7 +15,7 @@ export default function Events() {
           <div className="event-poster">
             <div>
               <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginBottom: '16px' }}>
-                <img src="images/inittiate_logo.png" alt="iNITTiate 2026 Seal" className="event-seal-logo" />
+                <img src={asset('images/inittiate_logo.png')} alt="iNITTiate 2026 Seal" className="event-seal-logo" />
                 <div>
                   <span className="tag">Saturday · 8 August 2026 · 6 PM</span>
                   <h3 style={{ margin: '4px 0 0' }}>An evening with your people.</h3>

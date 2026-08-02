@@ -1,13 +1,12 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { registeredAttendees } from '../data.js';
-
-const PAGE_SIZE = 12;
+import { asset } from '../utils/asset.js';
 
 export default function Attendees({ onSelectAttendee }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDecade, setSelectedDecade] = useState('all');
   const [selectedBatch, setSelectedBatch] = useState('all');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const batches = useMemo(() => {
     const years = new Set(registeredAttendees.map(item => item.batch));
@@ -31,19 +30,13 @@ export default function Attendees({ onSelectAttendee }) {
     });
   }, [searchQuery, selectedDecade, selectedBatch]);
 
-  // Reset pagination whenever the active filters change
-  useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [searchQuery, selectedDecade, selectedBatch]);
-
-  const visibleAttendees = filteredAttendees.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredAttendees.length;
-
   const decades = ['all', '1970s', '1980s', '1990s', '2000s', '2010s', '2020s'];
 
   return (
     <section id="attendees" className="attendees-section">
       <div className="wrap">
+        <Link to="/" className="back-to-home-link">← Back to home</Link>
+
         <div className="sec-head">
           <div className="head-with-badge">
             <div>
@@ -101,13 +94,13 @@ export default function Attendees({ onSelectAttendee }) {
         </div>
 
         <div className="attendee-results-meta">
-          Showing {visibleAttendees.length} of {filteredAttendees.length} attendee{filteredAttendees.length === 1 ? '' : 's'}
+          {filteredAttendees.length} attendee{filteredAttendees.length === 1 ? '' : 's'}
         </div>
 
         {/* Attendees Grid */}
         {filteredAttendees.length > 0 ? (
           <div className="attendees-grid">
-            {visibleAttendees.map(item => {
+            {filteredAttendees.map(item => {
               const initials = item.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
               const linkedinUrl = item.linkedin || `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(item.name + ' NIT Trichy')}`;
               
@@ -116,9 +109,9 @@ export default function Attendees({ onSelectAttendee }) {
                   <div className="attendee-card-top">
                     <div className="attendee-avatar-box">
                       {item.image ? (
-                        <img 
-                          src={item.image} 
-                          alt={item.name} 
+                        <img
+                          src={asset(item.image)}
+                          alt={item.name}
                           className="attendee-avatar-img"
                           onError={(e) => {
                             e.target.onerror = null;
@@ -175,17 +168,6 @@ export default function Attendees({ onSelectAttendee }) {
               onClick={() => { setSearchQuery(''); setSelectedDecade('all'); setSelectedBatch('all'); }}
             >
               Show All Attendees
-            </button>
-          </div>
-        )}
-
-        {hasMore && (
-          <div className="attendees-load-more">
-            <button
-              className="btn btn-ghost"
-              onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
-            >
-              Show More ({filteredAttendees.length - visibleAttendees.length} remaining)
             </button>
           </div>
         )}

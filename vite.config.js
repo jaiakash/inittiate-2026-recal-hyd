@@ -1,14 +1,18 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+// The site now has real client-side routes (/attendee, /posters), so asset
+// URLs must be absolute from the deployed root rather than relative to the
+// current route -- a relative base broke once pages could live one path
+// segment deep. Update GH_PAGES_BASE if the repo is ever renamed or moved
+// to a custom domain (custom domain / user page => '/').
+const GH_PAGES_BASE = '/recal-hyd-website/';
+
+export default defineConfig(({ command }) => ({
   plugins: [react()],
-  // Relative base so the built assets resolve correctly whether the site is
-  // served from a GitHub Pages project path (e.g. /recal-hyd-website/) or a
-  // custom domain at the root.
-  base: './',
+  base: command === 'build' ? GH_PAGES_BASE : '/',
   server: {
     port: 5173,
     open: false
   }
-});
+}));

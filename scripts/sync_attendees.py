@@ -1,19 +1,32 @@
 #!/usr/bin/env python3
 """
-Regenerates the `registeredAttendees` array in src/data.js from assets/form.xlsx
-(the "Form Responses 1" sheet of the RSVP Google Form export).
+Regenerates the `registeredAttendees` array in src/data.js from the RSVP
+Google Form's response sheet.
+
+Primary source: a live fetch of the published Google Sheet (CSV export),
+so this can run unattended in a daily CI cron job. Falls back to the local
+assets/form.xlsx snapshot if the network fetch fails (e.g. offline dev).
+
+Column positions are resolved by matching header text rather than hardcoded
+indices -- the sheet owner has already reordered/added columns once since
+this script was first written, and a positional index silently drifts
+whenever that happens (that drift is what corrupted data.js originally).
 
 Usage:
     python3 scripts/sync_attendees.py
 
-Re-run this any time assets/form.xlsx is updated with new/edited RSVPs -- it
-is fully idempotent and safe to run repeatedly.
+Re-run this any time the RSVP sheet changes -- it is fully idempotent and
+preserves the office-bearer badges/roles/photos.
 """
+import csv
 import hashlib
+import io
 import json
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -22,25 +35,26 @@ DATA_JS_PATH = os.path.join(ROOT, "src", "data.js")
 FORM_XLSX_PATH = os.path.join(ROOT, "assets", "form.xlsx")
 AVATARS_DIR = os.path.join(ROOT, "public", "images", "avatars")
 
+# Published RSVP form response sheet -- "Form Responses 1" tab.
+SHEET_ID = "1CionQY0eBKvMCDga8egmxsRYMpVqeh-gpBrzza__61A"
+SHEET_GID = "1203170897"
+SHEET_CSV_URL = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv&gid={SHEET_GID}"
+
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
-# --- Form column layout (0-indexed, "Form Responses 1" sheet) -------------
-COL_TIMESTAMP = 0
-COL_EMAIL = 1
-COL_NAME = 2
-COL_MOBILE = 3
-COL_DEPT = 4
-COL_BATCH = 5
-COL_ROLL = 6
-COL_LINKEDIN = 7
-COL_TSHIRT = 8
-COL_HOPING_TO_FIND = 13
-COL_BRINGS_TO_TABLE = 14
-COL_QUOTE = 15
-COL_PAYMENT_SCREENSHOT = 16
-COL_AMOUNT_PAID = 17
-COL_DEGREE = 18
-COL_GENDER = 19
+# --- Header text -> logical field, matched case-insensitively as a
+# substring against the sheet's header row. First matching column wins.
+HEADER_KEYWORDS = {
+    "email": ["email"],
+    "name": ["full name"],
+    "dept": ["department"],
+    "batch": ["year of graduation"],
+    "linkedin": ["linkedin"],
+    "hoping_to_find": ["hoping to find"],
+    "brings_to_table": ["love to offer"],
+    "quote": ["anything else"],
+    "degree": ["degree"],
+}
 
 DEPT_MAP = {
     "computer science and engineering (cse)": "CSE",
@@ -118,8 +132,8 @@ OFFICE_BEARER_OVERRIDES = {
 }
 
 # Attendees whose face has been cropped out of their "Featured" spotlight
-# poster (images/profile/*_Feat_*_Sq.png) into a clean square headshot at
-# images/avatars/<id>.jpg -- see scripts/crop_avatars.py.
+# poster (public/images/profile/*_Feat_*_Sq.png) into a clean square headshot
+# at public/images/avatars/<id>.jpg.
 LOCAL_AVATAR_IDS = {
     "vishal-kagde", "sateesh-karumanchi", "ramaprakash-ganesan", "ashwanth-k",
     "anand-iragavarapu", "avyyukt-ajith", "aravind-uma-shankar", "madhan-lp",
@@ -150,33 +164,75 @@ def col_to_idx(cellref):
     return idx - 1
 
 
-def read_sheet_rows(z, sheet_path, shared_strings):
-    """Parses a worksheet into rows of cell values, indexed by actual column
-    position (via the cell `r` reference) so that blank/omitted cells do not
-    shift subsequent values -- this was the root cause of the historical
-    column-drift corruption in data.js."""
-    sheet_tree = ET.fromstring(z.read(sheet_path))
-    rows = []
-    for row in sheet_tree.iter(NS + "row"):
-        row_vals = {}
-        for cell in row.iter(NS + "c"):
-            ref = cell.attrib.get("r", "")
-            idx = col_to_idx(ref)
-            t = cell.attrib.get("t")
-            v_elem = cell.find(NS + "v")
-            val = v_elem.text if v_elem is not None else ""
-            if t == "s" and val and val.isdigit():
-                sidx = int(val)
-                val = shared_strings[sidx] if sidx < len(shared_strings) else val
-            row_vals[idx] = val.strip() if val else val
-        if row_vals:
-            maxidx = max(row_vals.keys())
-            rows.append([row_vals.get(i, "") for i in range(maxidx + 1)])
+def read_xlsx_rows(filepath):
+    """Parses the first worksheet into rows of cell values, indexed by
+    actual column position (via the cell `r` reference) so that blank/
+    omitted cells do not shift subsequent values -- this was the root
+    cause of the historical column-drift corruption in data.js."""
+    with zipfile.ZipFile(filepath) as z:
+        shared_strings = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            tree = ET.fromstring(z.read("xl/sharedStrings.xml"))
+            for si in tree.iter(NS + "si"):
+                shared_strings.append("".join(t.text or "" for t in si.iter(NS + "t")))
+
+        sheet_tree = ET.fromstring(z.read("xl/worksheets/sheet1.xml"))
+        rows = []
+        for row in sheet_tree.iter(NS + "row"):
+            row_vals = {}
+            for c in row.iter(NS + "c"):
+                ref = c.attrib.get("r", "")
+                idx = col_to_idx(ref)
+                t = c.attrib.get("t")
+                v_elem = c.find(NS + "v")
+                val = v_elem.text if v_elem is not None else ""
+                if t == "s" and val and val.isdigit():
+                    sidx = int(val)
+                    val = shared_strings[sidx] if sidx < len(shared_strings) else val
+                row_vals[idx] = val.strip() if val else val
+            if row_vals:
+                maxidx = max(row_vals.keys())
+                rows.append([row_vals.get(i, "") for i in range(maxidx + 1)])
     return rows
 
 
+def fetch_live_rows(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8-sig")
+    reader = csv.reader(io.StringIO(raw))
+    return [row for row in reader]
+
+
+def load_rows():
+    """Returns (rows, source_label). Prefers the live sheet; falls back to
+    the local xlsx snapshot if the network is unavailable."""
+    try:
+        rows = fetch_live_rows(SHEET_CSV_URL)
+        if len(rows) >= 2:
+            return rows, "live Google Sheet"
+        print("Live sheet returned no data rows; falling back to assets/form.xlsx.")
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        print(f"Could not fetch live sheet ({e}); falling back to assets/form.xlsx.")
+
+    if not os.path.exists(FORM_XLSX_PATH) or os.path.getsize(FORM_XLSX_PATH) == 0:
+        return [], "none"
+    return read_xlsx_rows(FORM_XLSX_PATH), "assets/form.xlsx"
+
+
+def find_col(headers, keywords):
+    norm = [h.strip().lower() for h in headers]
+    for kw in keywords:
+        for i, h in enumerate(norm):
+            if kw in h:
+                return i
+    return None
+
+
 def cell(row, idx):
-    return row[idx].strip() if idx < len(row) and row[idx] else ""
+    if idx is None or idx >= len(row):
+        return ""
+    return row[idx].strip() if row[idx] else ""
 
 
 def normalize_dept(raw):
@@ -236,27 +292,21 @@ def gravatar_url(email):
     return f"https://www.gravatar.com/avatar/{digest}?s=240&d=404"
 
 
-def parse_attendees(filepath):
-    if not os.path.exists(filepath) or os.path.getsize(filepath) == 0:
-        print(f"File {filepath} is missing or empty. Skipping Excel import.")
-        return []
-
-    with zipfile.ZipFile(filepath) as z:
-        shared_strings = []
-        if "xl/sharedStrings.xml" in z.namelist():
-            tree = ET.fromstring(z.read("xl/sharedStrings.xml"))
-            for si in tree.iter(NS + "si"):
-                shared_strings.append("".join(t.text or "" for t in si.iter(NS + "t")))
-
-        rows = read_sheet_rows(z, "xl/worksheets/sheet1.xml", shared_strings)
-
+def parse_attendees(rows):
     if len(rows) < 2:
         return []
+
+    headers = rows[0]
+    cols = {field: find_col(headers, kws) for field, kws in HEADER_KEYWORDS.items()}
+    missing = [f for f, i in cols.items() if i is None]
+    if missing:
+        print(f"Warning: could not find columns for {missing} in the sheet header; "
+              f"those fields will use defaults for every row.")
 
     attendees = []
     seen_ids = {}
     for row in rows[1:]:
-        name = cell(row, COL_NAME)
+        name = cell(row, cols["name"])
         if not name or name.lower() in ("name", "full name"):
             continue
 
@@ -268,20 +318,20 @@ def parse_attendees(filepath):
         else:
             seen_ids[base_id] = 0
 
-        degree = normalize_degree(cell(row, COL_DEGREE))
-        dept = normalize_dept(cell(row, COL_DEPT))
-        batch = normalize_batch(cell(row, COL_BATCH)) or "2026"
+        degree = normalize_degree(cell(row, cols["degree"]))
+        dept = normalize_dept(cell(row, cols["dept"]))
+        batch = normalize_batch(cell(row, cols["batch"])) or "2026"
         decade = decade_for_batch(batch)
-        linkedin = normalize_linkedin(cell(row, COL_LINKEDIN))
+        linkedin = normalize_linkedin(cell(row, cols["linkedin"]))
 
-        quote = cell(row, COL_QUOTE) or DEFAULT_QUOTE
-        brings_to_table = cell(row, COL_BRINGS_TO_TABLE) or DEFAULT_BRINGS_TO_TABLE
-        hoping_to_find = cell(row, COL_HOPING_TO_FIND) or DEFAULT_HOPING_TO_FIND
+        quote = cell(row, cols["quote"]) or DEFAULT_QUOTE
+        brings_to_table = cell(row, cols["brings_to_table"]) or DEFAULT_BRINGS_TO_TABLE
+        hoping_to_find = cell(row, cols["hoping_to_find"]) or DEFAULT_HOPING_TO_FIND
 
         if aid in LOCAL_AVATAR_IDS:
             image = f"images/avatars/{aid}.jpg"
         else:
-            image = gravatar_url(cell(row, COL_EMAIL))
+            image = gravatar_url(cell(row, cols["email"]))
 
         attendee = {
             "id": aid,
@@ -325,8 +375,9 @@ def to_js_literal(attendees):
 
 
 def main():
-    print("Parsing assets/form.xlsx...")
-    attendees = parse_attendees(FORM_XLSX_PATH)
+    rows, source = load_rows()
+    print(f"Loading attendee data from: {source}")
+    attendees = parse_attendees(rows)
     if not attendees:
         print("No attendees parsed; leaving src/data.js untouched.")
         sys.exit(1)

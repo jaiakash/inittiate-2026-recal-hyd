@@ -1,9 +1,10 @@
 import React from 'react';
+import { asset } from '../utils/asset.js';
 
 export default function AttendeeModal({ attendee, onClose }) {
   if (!attendee) return null;
 
-  const posterImg = attendee.image || 'images/inittiate_logo.png';
+  const posterImg = asset(attendee.image || 'images/inittiate_logo.png');
   const linkedinUrl = attendee.linkedin || `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(attendee.name + ' NIT Trichy')}`;
 
   return (
@@ -20,7 +21,7 @@ export default function AttendeeModal({ attendee, onClose }) {
               src={posterImg} 
               alt={`${attendee.name} Profile`} 
               style={{ width: '100%', maxHeight: '420px', objectFit: 'contain', borderRadius: '12px', border: '1px solid var(--hair)', background: '#000' }} 
-              onError={(e) => { e.target.onerror = null; e.target.src = 'images/inittiate_logo.png'; }}
+              onError={(e) => { e.target.onerror = null; e.target.src = asset('images/inittiate_logo.png'); }}
             />
           </div>
 

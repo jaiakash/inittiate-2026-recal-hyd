@@ -1,0 +1,37 @@
+name: Sync Attendees from RSVP Sheet
+
+on:
+  schedule:
+    # 03:00 UTC daily (~08:30 IST)
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Sync attendees from RSVP sheet
+        run: python3 scripts/sync_attendees.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- src/data.js; then
+            echo "No attendee changes."
+            exit 0
+          fi
+          git add src/data.js
+          git commit -m "chore: sync attendees from RSVP sheet [automated]"
+          git push

@@ -1,12 +1,13 @@
 import React from 'react';
 import { chapterOfficeMembers } from '../data.js';
+import { asset } from '../utils/asset.js';
 
 function OfficerCard({ officer }) {
   const linkedinUrl = officer.linkedin || `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(officer.name + ' NIT Trichy')}`;
 
   return (
     <div className="officer-card">
-      <img className="officer-avatar" src={officer.image} alt={officer.name} loading="lazy" />
+      <img className="officer-avatar" src={asset(officer.image)} alt={officer.name} loading="lazy" />
       <span className="officer-role">{officer.badge}</span>
       <h3 className="officer-name">{officer.name}</h3>
       <p className="officer-details">Class of {officer.gradYear} · {officer.degree}</p>
@@ -27,13 +28,6 @@ function OfficerCard({ officer }) {
 }
 
 export default function OfficeMembers() {
-  const rows = [
-    chapterOfficeMembers.slice(0, 2),
-    chapterOfficeMembers.slice(2, 4),
-    chapterOfficeMembers.slice(4, 6),
-  ];
-  const lastRow = chapterOfficeMembers.slice(6);
-
   return (
     <section id="stories" style={{ background: 'var(--paper)', borderTop: '1px solid var(--hair)', borderBottom: '1px solid var(--hair)' }}>
       <div className="wrap">
@@ -43,18 +37,8 @@ export default function OfficeMembers() {
           <p>The office bearers leading and serving the RECAL Hyderabad chapter.</p>
         </div>
 
-        <div className="officers-pairs-container" id="spotlights-grid">
-          {rows.map((row, i) => (
-            <div className="officers-pair-row" key={i}>
-              {row.map(officer => <OfficerCard key={officer.id} officer={officer} />)}
-            </div>
-          ))}
-
-          {lastRow.length > 0 && (
-            <div className="officers-single-row">
-              {lastRow.map(officer => <OfficerCard key={officer.id} officer={officer} />)}
-            </div>
-          )}
+        <div className="officers-grid" id="spotlights-grid">
+          {chapterOfficeMembers.map(officer => <OfficerCard key={officer.id} officer={officer} />)}
         </div>
       </div>
     </section>

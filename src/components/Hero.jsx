@@ -1,4 +1,5 @@
 import React from 'react';
+import { asset } from '../utils/asset.js';
 
 export default function Hero() {
   return (
@@ -6,7 +7,7 @@ export default function Hero() {
       <section className="hero" id="top">
         <div className="wrap">
           <div className="hero-brand-wrap">
-            <img src="images/inittiate_logo.png" alt="iNITTiate 2026 RECAL Hyderabad Seal Logo" className="hero-seal-logo" />
+            <img src={asset('images/inittiate_logo.png')} alt="iNITTiate 2026 RECAL Hyderabad Seal Logo" className="hero-seal-logo" />
             <div>
               <span className="eyebrow">RECAL · Hyderabad Chapter</span>
               <h1>Trichy roots, <span className="serif-em">Hyderabad</span> home.</h1>
