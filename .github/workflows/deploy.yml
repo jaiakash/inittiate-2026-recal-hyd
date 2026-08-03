@@ -5,6 +5,13 @@ on:
     branches:
       - main
       - master
+  # The daily attendee sync commits with the default GITHUB_TOKEN, and GitHub
+  # deliberately does NOT fire `push` workflows for such commits (it prevents
+  # recursive runs). Without this trigger the sync would update the repo and
+  # Vercel but silently leave GitHub Pages showing stale attendee data.
+  workflow_run:
+    workflows: ["Sync Attendees from RSVP Sheet"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:

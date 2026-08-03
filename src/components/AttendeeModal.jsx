@@ -1,4 +1,5 @@
 import React from 'react';
+import { registrationFormUrl } from '../data.js';
 import { asset } from '../utils/asset.js';
 
 export default function AttendeeModal({ attendee, onClose }) {
@@ -27,8 +28,12 @@ export default function AttendeeModal({ attendee, onClose }) {
 
           <div style={{ background: 'var(--bg)', border: '1px solid var(--hair)', borderRadius: '12px', padding: '20px', marginBottom: '16px' }}>
             <span className="eyebrow" style={{ color: 'var(--red)', fontSize: '0.72rem' }}>{attendee.badge || 'CONFIRMED ATTENDEE'}</span>
-            <h3 style={{ color: 'var(--navy)', marginTop: '4px' }}>{attendee.name} — {attendee.role}</h3>
-            <p style={{ color: 'var(--gold)', fontWeight: 600, fontSize: '0.88rem', marginTop: '4px' }}>{attendee.degree} · Class of {attendee.batch}</p>
+            <h3 style={{ color: 'var(--navy)', marginTop: '4px' }}>
+              {attendee.role ? `${attendee.name} — ${attendee.role}` : attendee.name}
+            </h3>
+            <p style={{ color: 'var(--gold)', fontWeight: 600, fontSize: '0.88rem', marginTop: '4px' }}>
+              {[attendee.degree, attendee.dept && attendee.dept !== 'Other' ? attendee.dept : null, `Class of ${attendee.batch}`].filter(Boolean).join(' · ')}
+            </p>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '16px' }}>
@@ -62,7 +67,7 @@ export default function AttendeeModal({ attendee, onClose }) {
           </a>
 
           <a 
-            href="https://docs.google.com/forms/d/1KJfDBrYEYG8kIx08cXtCIjT6leWImEtrncqH2d901q4/preview" 
+            href={registrationFormUrl} 
             target="_blank" 
             rel="noopener noreferrer" 
             className="btn btn-red" 

@@ -46,7 +46,7 @@ export default function Attendees({ onSelectAttendee }) {
             </div>
             <div className="attendee-stats-pill">
               <span className="pulse-dot"></span>
-              <span>{registeredAttendees.length}+</span>
+              <span>{registeredAttendees.length}</span>
               <span className="lbl">Alumni Attending</span>
             </div>
           </div>
@@ -128,8 +128,16 @@ export default function Attendees({ onSelectAttendee }) {
 
                   <div className="attendee-card-body">
                     <h3 className="attendee-name">{item.name}</h3>
-                    <div className="attendee-sub">{item.degree || 'B.Tech'} · Class of {item.batch}</div>
-                    <div className="attendee-role">{item.role || 'Alumni'}</div>
+                    <div className="attendee-sub">
+                      {[
+                        item.degree || 'B.Tech',
+                        item.dept && item.dept !== 'Other' ? item.dept : null,
+                        `Class of ${item.batch}`,
+                      ].filter(Boolean).join(' · ')}
+                    </div>
+                    {/* Only office bearers carry a real title; regular attendees
+                        would otherwise just repeat the degree/batch line above. */}
+                    {item.role && <div className="attendee-role">{item.role}</div>}
                     {item.quote ? (
                       <p className="attendee-quote">"{item.quote}"</p>
                     ) : item.hopingToFind ? (

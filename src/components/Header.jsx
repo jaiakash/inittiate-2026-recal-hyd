@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { registeredAttendees } from '../data.js';
+import { registeredAttendees, registrationFormUrl } from '../data.js';
 import { asset } from '../utils/asset.js';
 
 export default function Header() {
@@ -10,7 +10,7 @@ export default function Header() {
     { to: '/#about', label: 'About' },
     { to: '/#mission', label: 'Mission' },
     { to: '/#events', label: 'Events' },
-    { to: '/attendee', label: `Attending`, badge: `${registeredAttendees.length}+` },
+    { to: '/attendee', label: `Attending`, badge: `${registeredAttendees.length}` },
     { to: '/#stories', label: 'Office Members' },
     { to: '/posters', label: 'Posters' },
     { to: '/#involve', label: 'Get Involved' },
@@ -34,7 +34,7 @@ export default function Header() {
               </Link>
             ))}
             <a
-              href="https://docs.google.com/forms/d/1KJfDBrYEYG8kIx08cXtCIjT6leWImEtrncqH2d901q4/preview"
+              href={registrationFormUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-red btn-sm"
@@ -68,7 +68,7 @@ export default function Header() {
               </Link>
             ))}
             <a
-              href="https://docs.google.com/forms/d/1KJfDBrYEYG8kIx08cXtCIjT6leWImEtrncqH2d901q4/preview"
+              href={registrationFormUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-red"

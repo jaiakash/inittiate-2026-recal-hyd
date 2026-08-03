@@ -1,4 +1,5 @@
 import React from 'react';
+import { registrationFormUrl } from '../data.js';
 import { asset } from '../utils/asset.js';
 
 export default function Events() {
@@ -27,7 +28,7 @@ export default function Events() {
               </div>
             </div>
             <div className="row">
-              <a href="https://docs.google.com/forms/d/1KJfDBrYEYG8kIx08cXtCIjT6leWImEtrncqH2d901q4/preview" target="_blank" rel="noopener noreferrer" className="btn btn-red">Register now →</a>
+              <a href={registrationFormUrl} target="_blank" rel="noopener noreferrer" className="btn btn-red">Register now →</a>
             </div>
           </div>
 

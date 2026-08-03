@@ -1,4 +1,5 @@
 import React from 'react';
+import { registrationFormUrl } from '../data.js';
 import { asset } from '../utils/asset.js';
 
 export default function Hero() {
@@ -17,7 +18,7 @@ export default function Hero() {
           <p className="lead">The Hyderabad chapter of the REC &amp; NIT Trichy alumni network — where every batch reconnects, mentors, hires, builds, and gives back. One city, five decades of alumni, one community.</p>
           
           <div className="cta-row">
-            <a href="https://docs.google.com/forms/d/1KJfDBrYEYG8kIx08cXtCIjT6leWImEtrncqH2d901q4/preview" target="_blank" rel="noopener noreferrer" className="btn btn-red">Register for iNITTiate 2026 →</a>
+            <a href={registrationFormUrl} target="_blank" rel="noopener noreferrer" className="btn btn-red">Register for iNITTiate 2026 →</a>
           </div>
 
           {/* Signature Decades Band Motif */}

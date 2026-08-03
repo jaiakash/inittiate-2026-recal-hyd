@@ -358,7 +358,11 @@ def parse_attendees(rows):
             "decade": decade,
             "dept": dept,
             "badge": "CONFIRMED ATTENDEE",
-            "role": f"{degree} {dept} · Class of {batch}",
+            # Left blank for regular attendees: the card already shows
+            # "<degree> · <dept> · Class of <batch>", so a generated role just
+            # repeated it. Only office bearers get a real title, via
+            # OFFICE_BEARER_OVERRIDES below.
+            "role": "",
             "linkedin": linkedin,
             "quote": quote,
             "bringsToTable": brings_to_table,
