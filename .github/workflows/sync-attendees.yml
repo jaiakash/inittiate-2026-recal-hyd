@@ -1,13 +1,26 @@
 name: Sync Attendees from RSVP Sheet
 
 on:
+  # Fired by the RSVP Google Form via Apps Script on every submission, so the
+  # roster updates within a minute or two instead of waiting for the cron.
+  # See "Updating the attendee list" in README.md for the Google-side setup.
+  repository_dispatch:
+    types: [rsvp-submitted]
   schedule:
-    # 03:00 UTC daily (~08:30 IST)
+    # 03:00 UTC daily (~08:30 IST) — safety net for any submission whose
+    # webhook failed (expired token, Apps Script quota, GitHub outage).
     - cron: '0 3 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Two submissions landing together would otherwise start two runs that both
+# push, and the slower one fails on a non-fast-forward. Queue them instead of
+# cancelling, so no submission gets dropped.
+concurrency:
+  group: sync-attendees
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -34,4 +47,6 @@ jobs:
           fi
           git add src/data.js
           git commit -m "chore: sync attendees from RSVP sheet [automated]"
+          # Someone may have pushed while this run was in flight.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push

@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 // This site is deployed to two hosts that serve it from different paths:
 //
 //   Vercel        https://inittiate-2026-recal-hyd.vercel.app/   -> served at "/"
-//   GitHub Pages  https://jaiakash.github.io/recal-hyd-website/  -> served at "/recal-hyd-website/"
+//   GitHub Pages  https://jaiakash.github.io/inittiate-2026-recal-hyd/  -> served at "/inittiate-2026-recal-hyd/"
 //
 // The site has real client-side routes (/attendee, /posters), so asset URLs
 // must be absolute from the deployed root -- which means the base can't be a

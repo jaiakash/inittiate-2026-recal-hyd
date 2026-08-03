@@ -14,15 +14,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jaiakash/recal-hyd-website.git"
+    "url": "git+https://github.com/jaiakash/inittiate-2026-recal-hyd.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/jaiakash/recal-hyd-website/issues"
+    "url": "https://github.com/jaiakash/inittiate-2026-recal-hyd/issues"
   },
-  "homepage": "https://github.com/jaiakash/recal-hyd-website#readme",
+  "homepage": "https://github.com/jaiakash/inittiate-2026-recal-hyd#readme",
   "dependencies": {
     "lucide-react": "^1.28.0",
     "react": "^19.2.8",
