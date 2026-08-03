@@ -85,6 +85,8 @@ python3 scripts/sync_attendees.py
 
 The script fetches the live sheet directly; if it can't reach the network, it falls back to the `assets/form.xlsx` snapshot. Just re-run it whenever you want fresh data — it's idempotent and preserves the office-bearer badges/roles/photos. Column positions are resolved by matching header text, so it keeps working if the sheet owner adds or reorders columns.
 
+> **`assets/form.xlsx` is a fallback only.** The live sheet is the source of truth, so this file does not need to be kept up to date — refresh it only if you want offline runs to produce current data. Note it is the *raw* form export and contains attendee emails, phone numbers and roll numbers, so it must stay out of anything published: it is deliberately **not** in `public/`, is not copied into `dist/`, and this repository is private. Keep all three of those true if you move it.
+
 ## Deployment
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which installs dependencies, runs `npm run build`, and publishes `dist/` to GitHub Pages via GitHub Actions. In the repo's **Settings → Pages**, the source must be set to **GitHub Actions** (not "Deploy from a branch").

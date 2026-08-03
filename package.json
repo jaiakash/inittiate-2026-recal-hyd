@@ -1,8 +1,8 @@
 {
   "name": "recal-website",
   "version": "1.0.0",
-  "description": "Official website for the **RECAL Hyderabad chapter** (Regional Engineering College & NIT Trichy Alumni Association in Hyderabad).",
-  "main": "app.js",
+  "description": "Official website for the RECAL Hyderabad chapter (Regional Engineering College & NIT Trichy Alumni Association in Hyderabad).",
+  "private": true,
   "directories": {
     "doc": "docs"
   },
