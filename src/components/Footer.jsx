@@ -20,7 +20,7 @@ export default function Footer() {
               <li><Link to="/#about">About</Link></li>
               <li><Link to="/#events">Events</Link></li>
               <li><Link to="/attendee">Attending</Link></li>
-              <li><Link to="/#stories">Office Members</Link></li>
+              <li><Link to="/#office-bearers">Office Bearers</Link></li>
               <li><Link to="/posters">Posters</Link></li>
             </ul>
           </div>

@@ -781,7 +781,7 @@ section {
   font-size: 0.88rem;
 }
 
-/* Spotlight Poster Cards & Office Members Grid */
+/* Spotlight Poster Cards & Office Bearers Grid */
 #spotlights-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -1034,6 +1034,34 @@ section {
 .social-row a:hover {
   border-color: var(--gold);
   color: #ffffff;
+}
+
+/* "Contact" points people back to the office bearers, who are the actual
+   humans to reach — the shared inbox alone isn't a contact route. */
+.contact-bearers-note {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cfd6dd;
+  font-size: 0.9rem;
+}
+
+.contact-bearers-note a {
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 8px 18px;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.contact-bearers-note a:hover {
+  background: var(--gold);
+  color: var(--navy-deep);
 }
 
 /* Footer */
@@ -1805,7 +1833,7 @@ footer li a:hover {
   }
 }
 
-/* Office Members Pair Grid Layout */
+/* Office Bearers Grid Layout */
 .officers-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

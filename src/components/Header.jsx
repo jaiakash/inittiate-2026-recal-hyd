@@ -11,7 +11,7 @@ export default function Header() {
     { to: '/#mission', label: 'Mission' },
     { to: '/#events', label: 'Events' },
     { to: '/attendee', label: `Attending`, badge: `${registeredAttendees.length}` },
-    { to: '/#stories', label: 'Office Members' },
+    { to: '/#office-bearers', label: 'Office Bearers' },
     { to: '/posters', label: 'Posters' },
     { to: '/#involve', label: 'Get Involved' },
     { to: '/#contact', label: 'Contact' },

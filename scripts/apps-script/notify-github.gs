@@ -52,9 +52,17 @@ function onRsvpSubmit(e) {
   }
 
   // 401 = token expired or revoked, 403 = missing Contents:write, 404 = wrong
-  // repo name or the token cannot see this repo. The daily cron still covers
-  // the roster, so this logs loudly rather than blocking form submission.
-  console.error('GitHub dispatch failed: HTTP ' + status + ' — ' + response.getContentText());
+  // repo name or the token cannot see this repo.
+  //
+  // Throw rather than just logging: the trigger's "Notify me immediately"
+  // setting only emails on a *failed* execution, and a swallowed error would
+  // make an expired token invisible — new RSVPs would quietly fall back to
+  // appearing once a day instead of within minutes. This runs after the
+  // response is already recorded in the sheet, so failing here never affects
+  // the person registering, and the daily cron still backstops the roster.
+  throw new Error(
+    'GitHub dispatch failed: HTTP ' + status + ' — ' + response.getContentText()
+  );
 }
 
 /**

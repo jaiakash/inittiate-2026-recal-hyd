@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function GetInvolved() {
   return (
@@ -13,7 +14,7 @@ export default function GetInvolved() {
           <div className="grid-3">
             <div className="icard">
               <h3>Join the Community</h3>
-              <p>Get on the city list, connect with chapter office members, and never miss a meetup or batch gathering in Hyderabad.</p>
+              <p>Get on the city list, connect with chapter office bearers, and never miss a meetup or batch gathering in Hyderabad.</p>
               <a href="mailto:recal.hyderabad.nitt@gmail.com?subject=Join%20RECAL%20Hyderabad%20Network" className="read-more">Connect with Chapter →</a>
             </div>
             <div className="icard">
@@ -58,6 +59,11 @@ export default function GetInvolved() {
           <div className="social-row">
             <span>Find the chapter:</span>
             <a href="mailto:recal.hyderabad.nitt@gmail.com">recal.hyderabad.nitt@gmail.com</a>
+          </div>
+
+          <div className="contact-bearers-note">
+            <span>Want to reach a person rather than the shared inbox?</span>
+            <Link to="/#office-bearers">Meet the office bearers →</Link>
           </div>
         </div>
       </section>

@@ -29,12 +29,12 @@ function OfficerCard({ officer }) {
 
 export default function OfficeMembers() {
   return (
-    <section id="stories" style={{ background: 'var(--paper)', borderTop: '1px solid var(--hair)', borderBottom: '1px solid var(--hair)' }}>
+    <section id="office-bearers" style={{ background: 'var(--paper)', borderTop: '1px solid var(--hair)', borderBottom: '1px solid var(--hair)' }}>
       <div className="wrap">
         <div className="sec-head">
           <span className="eyebrow">Leadership</span>
-          <h2>Office Members</h2>
-          <p>The office bearers leading and serving the RECAL Hyderabad chapter.</p>
+          <h2>Office Bearers</h2>
+          <p>The office bearers leading and serving the RECAL Hyderabad chapter. Reach out to any of them directly on LinkedIn.</p>
         </div>
 
         <div className="officers-grid" id="spotlights-grid">
