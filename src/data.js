@@ -1189,6 +1189,22 @@ export const registeredAttendees = [
     image: "https://www.gravatar.com/avatar/136feb1d56fa4e3067bb3e73bca4adf1?s=240&d=404",
     isSpotlight: false,
   },
+  {
+    id: "sraghu",
+    name: "S.Raghu",
+    degree: "B.E.",
+    batch: "1997",
+    decade: "1990s",
+    dept: "Civil",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "",
+    quote: "",
+    bringsToTable: "Industry experience & networking",
+    hopingToFind: "Reconnect with batchmates",
+    image: "https://www.gravatar.com/avatar/88ea5f2c219f8ee09525430da7e6e850?s=240&d=404",
+    isSpotlight: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
