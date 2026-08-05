@@ -13,9 +13,22 @@ export default function Attendees({ onSelectAttendee }) {
     return Array.from(years).sort((a, b) => b.localeCompare(a));
   }, []);
 
+  // The roster is stored in registration order, which permanently parks the
+  // chapter's own office bearers (who registered first) at the top. Shuffle it
+  // so no one is favoured. Done once per page load rather than on every render,
+  // so cards don't reshuffle underneath the reader while they search or filter.
+  const shuffledAttendees = useMemo(() => {
+    const list = [...registeredAttendees];
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }, []);
+
   const filteredAttendees = useMemo(() => {
     const query = searchQuery.toLowerCase().trim();
-    return registeredAttendees.filter(item => {
+    return shuffledAttendees.filter(item => {
       const matchDecade = selectedDecade === 'all' || item.decade === selectedDecade;
       const matchBatch = selectedBatch === 'all' || item.batch === selectedBatch;
       const matchQuery = !query ||
@@ -29,8 +42,9 @@ export default function Attendees({ onSelectAttendee }) {
       return matchDecade && matchBatch && matchQuery;
     })
     // Guests of honour / patron donors lead the roster, whatever the filter.
+    // Array.prototype.sort is stable, so everyone else keeps the shuffled order.
     .sort((a, b) => (b.isDignitary === true) - (a.isDignitary === true));
-  }, [searchQuery, selectedDecade, selectedBatch]);
+  }, [shuffledAttendees, searchQuery, selectedDecade, selectedBatch]);
 
   const decades = ['all', '1970s', '1980s', '1990s', '2000s', '2010s', '2020s'];
 

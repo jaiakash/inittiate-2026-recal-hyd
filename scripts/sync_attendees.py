@@ -124,7 +124,9 @@ OFFICE_BEARER_OVERRIDES = {
         "isSpotlight": True,
     },
     "ravichandran-rajagopal": {
-        "badge": "VICE PRESIDENT",
+        # Guest of honour as a patron donor; the role line below still shows
+        # that he is a chapter Vice President.
+        "badge": "GUEST OF HONOUR",
         "role": "Vice President, RECAL Hyderabad · Patron donor",
         "image": "images/office-bearers/Ravichandran.png",
         "isSpotlight": True,

@@ -538,7 +538,7 @@ export const registeredAttendees = [
     batch: "1984",
     decade: "1980s",
     dept: "Mech",
-    badge: "VICE PRESIDENT",
+    badge: "GUEST OF HONOUR",
     role: "Vice President, RECAL Hyderabad · Patron donor",
     linkedin: "https://www.linkedin.com/in/ravi-rajagopal-2458b82/",
     quote: "",

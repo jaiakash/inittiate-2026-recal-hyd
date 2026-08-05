@@ -1,10 +1,20 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { registeredAttendees } from '../data.js';
 import { asset } from '../utils/asset.js';
 
 export default function AttendeesTeaser() {
-  const preview = registeredAttendees.slice(0, 8);
+  // Same reasoning as the full roster: taking the first 8 in registration order
+  // would always showcase the chapter's own office bearers. Pick a random 8
+  // instead, settled once per page load.
+  const preview = useMemo(() => {
+    const list = [...registeredAttendees];
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list.slice(0, 8);
+  }, []);
   const remaining = registeredAttendees.length - preview.length;
 
   return (
