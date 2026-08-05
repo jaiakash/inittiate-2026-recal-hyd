@@ -1205,6 +1205,22 @@ export const registeredAttendees = [
     image: "https://www.gravatar.com/avatar/88ea5f2c219f8ee09525430da7e6e850?s=240&d=404",
     isSpotlight: false,
   },
+  {
+    id: "hathiram-banoth",
+    name: "Hathiram Banoth",
+    degree: "M.Tech",
+    batch: "2011",
+    decade: "2010s",
+    dept: "CSE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/hathiram-banoth-b9445819",
+    quote: "",
+    bringsToTable: "Referrals",
+    hopingToFind: "Reconnect with batchmates",
+    image: "https://www.gravatar.com/avatar/94c4615526ddb9ce9440681d68579ac9?s=240&d=404",
+    isSpotlight: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
