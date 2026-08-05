@@ -36,6 +36,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/office-bearers/Durai.png",
     isSpotlight: true,
+    isDignitary: false,
   },
   {
     id: "dr-arpita-gupta",
@@ -52,6 +53,7 @@ export const registeredAttendees = [
     hopingToFind: "Hiring opportunities",
     image: "images/office-bearers/Arpita.png",
     isSpotlight: true,
+    isDignitary: false,
   },
   {
     id: "nishant-killedar",
@@ -68,6 +70,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/office-bearers/Nishant.png",
     isSpotlight: true,
+    isDignitary: false,
   },
   {
     id: "avyyukt-ajith",
@@ -84,6 +87,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/avyyukt-ajith.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "ashwanth-k",
@@ -100,6 +104,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/ashwanth-k.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "b-anantha-krishnan",
@@ -116,6 +121,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/b-anantha-krishnan.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "md-shahbaz-hussain",
@@ -132,6 +138,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/md-shahbaz-hussain.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "devadev-sujith-koottala",
@@ -148,6 +155,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/devadev-sujith-koottala.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "sateesh-karumanchi",
@@ -164,6 +172,7 @@ export const registeredAttendees = [
     hopingToFind: "Funding for your venture",
     image: "images/avatars/sateesh-karumanchi.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "vishal-kagde",
@@ -180,6 +189,7 @@ export const registeredAttendees = [
     hopingToFind: "Meeting trichy community",
     image: "images/avatars/vishal-kagde.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "padmanabhan-natarajan",
@@ -196,6 +206,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/padmanabhan-natarajan.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "ramaprakash-ganesan",
@@ -212,6 +223,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/ramaprakash-ganesan.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "anand-iragavarapu",
@@ -228,6 +240,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/anand-iragavarapu.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "aravind-uma-shankar",
@@ -244,6 +257,7 @@ export const registeredAttendees = [
     hopingToFind: "Job opportunities",
     image: "images/avatars/aravind-uma-shankar.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "kaldindi-s-b-varma",
@@ -260,6 +274,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnecting with batchmates & Trichy alumni",
     image: "",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "madhan-lp",
@@ -276,6 +291,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/madhan-lp.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "vignesh-kadirvel",
@@ -292,6 +308,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/office-bearers/Vignesh.png",
     isSpotlight: true,
+    isDignitary: false,
   },
   {
     id: "prabhu-kumar",
@@ -308,6 +325,7 @@ export const registeredAttendees = [
     hopingToFind: "Networking",
     image: "images/avatars/prabhu-kumar.jpg",
     isSpotlight: true,
+    isDignitary: false,
   },
   {
     id: "umar-ali-khan",
@@ -318,12 +336,13 @@ export const registeredAttendees = [
     dept: "CSE",
     badge: "CONFIRMED ATTENDEE",
     role: "",
-    linkedin: "https://www.linkedin.com/in/umar-khan-sde",
+    linkedin: "https://linkedin.com/in/umar-khan-sde",
     quote: "I’m primarily someone driven to storytelling and writing, and I love to make journalistic reports. I have been working as a backend developer, and would also love to take a look at what people are doing, what could be my career trajectory, and how I can ultimately benefit my college community.",
     bringsToTable: "Great stories",
     hopingToFind: "Job opportunities",
     image: "images/avatars/umar-ali-khan.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "tharhunya-s",
@@ -340,6 +359,7 @@ export const registeredAttendees = [
     hopingToFind: "Connect with Alumni",
     image: "images/avatars/tharhunya-s.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "vasu-merugu",
@@ -356,6 +376,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/vasu-merugu.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "shashank-agarwal",
@@ -372,6 +393,7 @@ export const registeredAttendees = [
     hopingToFind: "Catchup with folks and looking for a co founder",
     image: "images/avatars/shashank-agarwal.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "shantimohan-elchuri",
@@ -388,6 +410,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/office-bearers/Shantimohan .png",
     isSpotlight: true,
+    isDignitary: false,
   },
   {
     id: "harsharan-shyamsundar",
@@ -404,6 +427,7 @@ export const registeredAttendees = [
     hopingToFind: "Mentorship",
     image: "images/avatars/harsharan-shyamsundar.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "govind-krishnan",
@@ -420,6 +444,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/govind-krishnan.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "mantipally-mahesh",
@@ -436,6 +461,7 @@ export const registeredAttendees = [
     hopingToFind: "A co-founder",
     image: "images/avatars/mantipally-mahesh.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "akash-jaiswal",
@@ -452,6 +478,7 @@ export const registeredAttendees = [
     hopingToFind: "A co-founder",
     image: "images/office-bearers/Akash.png",
     isSpotlight: true,
+    isDignitary: false,
   },
   {
     id: "sanjay-majji",
@@ -468,6 +495,7 @@ export const registeredAttendees = [
     hopingToFind: "A co-founder",
     image: "images/avatars/sanjay-majji.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "ganesh-rewanwar",
@@ -478,12 +506,13 @@ export const registeredAttendees = [
     dept: "Chemical",
     badge: "CONFIRMED ATTENDEE",
     role: "",
-    linkedin: "https://www.linkedin.com/in/ganeshrewanwar",
+    linkedin: "https://linkedin.com/in/ganeshrewanwar",
     quote: "",
     bringsToTable: "Mentoring",
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/ganesh-rewanwar.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "nandhakishore-c-s",
@@ -500,6 +529,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/b71b308ef8d6742a13d90fe0d704b45d?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "ravichandran-rajagopal",
@@ -509,13 +539,14 @@ export const registeredAttendees = [
     decade: "1980s",
     dept: "Mech",
     badge: "VICE PRESIDENT",
-    role: "Vice President, RECAL Hyderabad",
+    role: "Vice President, RECAL Hyderabad · Patron donor",
     linkedin: "https://www.linkedin.com/in/ravi-rajagopal-2458b82/",
     quote: "",
     bringsToTable: "Industry experience & networking",
     hopingToFind: "Reconnecting with batchmates & Trichy alumni",
     image: "images/office-bearers/Ravichandran.png",
     isSpotlight: true,
+    isDignitary: true,
   },
   {
     id: "k-v-vishnu-raju",
@@ -524,14 +555,15 @@ export const registeredAttendees = [
     batch: "1984",
     decade: "1980s",
     dept: "Chemical",
-    badge: "CONFIRMED ATTENDEE",
-    role: "",
-    linkedin: "",
+    badge: "GUEST OF HONOUR",
+    role: "Chairman, Sri Vishnu Educational Society · Patron donor",
+    linkedin: "https://www.srivishnu.edu.in/about-chairman/",
     quote: "",
     bringsToTable: "Industry experience & networking",
     hopingToFind: "Reconnecting with batchmates & Trichy alumni",
-    image: "",
-    isSpotlight: false,
+    image: "images/avatars/k-v-vishnu-raju.jpg",
+    isSpotlight: true,
+    isDignitary: true,
   },
   {
     id: "priya-sundaram",
@@ -548,6 +580,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/priya-sundaram.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "abhishek-kumar-jha",
@@ -564,6 +597,7 @@ export const registeredAttendees = [
     hopingToFind: "Job opportunities",
     image: "images/avatars/abhishek-kumar-jha.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "shravan-kumar-a",
@@ -580,6 +614,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/shravan-kumar-a.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "pawan-mahawar",
@@ -596,6 +631,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "images/avatars/pawan-mahawar.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "santhana-selvan",
@@ -612,6 +648,7 @@ export const registeredAttendees = [
     hopingToFind: "Networking",
     image: "images/avatars/santhana-selvan.jpg",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "pavan-kumar-b",
@@ -628,6 +665,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/ce5073afb01df12facd4efcf604fe9d4?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "prince-kumar",
@@ -644,6 +682,7 @@ export const registeredAttendees = [
     hopingToFind: "Job opportunities",
     image: "https://www.gravatar.com/avatar/01c0f1009afebe163af70cd0ff956101?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "aanandha-krishna",
@@ -660,6 +699,7 @@ export const registeredAttendees = [
     hopingToFind: "Job opportunities",
     image: "https://www.gravatar.com/avatar/6bf908d12ed80335929b4a10abbf0555?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "sharath-chandra-vurukala",
@@ -676,6 +716,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/b5b32a0a6bd9609fa7cfb54b508e0bdc?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "pradeep-ghimirey",
@@ -692,6 +733,7 @@ export const registeredAttendees = [
     hopingToFind: "Building connections with alumni",
     image: "https://www.gravatar.com/avatar/cc4d91b6185902b82a15505d50d2bea7?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "dheeraj-toshniwal",
@@ -708,6 +750,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/a90310c3fa31795c277084c044387f67?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "pranaav-saiganesh",
@@ -718,12 +761,13 @@ export const registeredAttendees = [
     dept: "Prod",
     badge: "CONFIRMED ATTENDEE",
     role: "",
-    linkedin: "https://www.linkedin.com/in/pranaavsaiganesh",
+    linkedin: "https://linkedin.com/in/pranaavsaiganesh",
     quote: "",
     bringsToTable: "Mentoring",
     hopingToFind: "Job opportunities",
     image: "https://www.gravatar.com/avatar/f913582a9a6418a36c158e7022ab4894?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "bishnu-panda",
@@ -740,6 +784,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/5e7f99c1091a4d68984289264049c0da?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "kishan-challa",
@@ -756,6 +801,7 @@ export const registeredAttendees = [
     hopingToFind: "Mentorship",
     image: "https://www.gravatar.com/avatar/88ba708375e3a0877f145f2824d3faaf?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "dr-kasturi-srikant",
@@ -772,6 +818,7 @@ export const registeredAttendees = [
     hopingToFind: "Casual attendance, as this is my first alumni meeting",
     image: "https://www.gravatar.com/avatar/ac64787e4b90fbaf6fc53fbe2b0904d9?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "harini-prasanna",
@@ -788,6 +835,7 @@ export const registeredAttendees = [
     hopingToFind: "Mentorship",
     image: "https://www.gravatar.com/avatar/6d2d118d3d1626bce4cce3b8d2beb1c9?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "mayank-goyal",
@@ -804,6 +852,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/bdfbe871df224e7f7c8c10c8e529df1d?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "anisha-sabesan",
@@ -820,6 +869,7 @@ export const registeredAttendees = [
     hopingToFind: "Mentorship",
     image: "https://www.gravatar.com/avatar/b33326617ce76df50dcf89faa61ac5d3?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "atif-rehman",
@@ -836,6 +886,7 @@ export const registeredAttendees = [
     hopingToFind: "Job opportunities",
     image: "https://www.gravatar.com/avatar/f5297786184036d2197436925d97fe8d?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "ranjan-somani",
@@ -852,6 +903,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/390f762812e022d32e91592d11291e02?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "navneet-misra",
@@ -868,6 +920,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/e959fb4250b90eab3263d279d54b10ac?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "gandham-kesava-naga-charan",
@@ -884,6 +937,7 @@ export const registeredAttendees = [
     hopingToFind: "Mentorship",
     image: "https://www.gravatar.com/avatar/98e05b00ed190bc35d294eae7fff470f?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "shyam-raghavan",
@@ -900,6 +954,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/eb923a28c10c5a8ddc66a18a09123ba6?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "chetan-buye",
@@ -916,6 +971,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/da28fb78c5cee1f3762dbe5dcbf25de1?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "kishor-deshpande",
@@ -932,6 +988,7 @@ export const registeredAttendees = [
     hopingToFind: "Job opportunities",
     image: "https://www.gravatar.com/avatar/aaccf30b864116e2b9cf4c5ed11262b5?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "naveen-indrasena-reddy-g",
@@ -948,6 +1005,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/b335a19d1adf19a53cc5cdcded6b40cc?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "srinath-dasari",
@@ -964,6 +1022,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/6300c0cfc960cf457becd36de9b3b5f1?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "ahmer",
@@ -980,6 +1039,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/456126054a89d7e609f9a5cce2d88286?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "bunni-ranadeesh",
@@ -996,6 +1056,7 @@ export const registeredAttendees = [
     hopingToFind: "Mentorship",
     image: "https://www.gravatar.com/avatar/41f605e3678ce446eff6dfe20f8d26d3?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "mudholker-rajashekar",
@@ -1012,6 +1073,7 @@ export const registeredAttendees = [
     hopingToFind: "Job opportunities",
     image: "https://www.gravatar.com/avatar/45c92108cd31ce914aea123d6b429f29?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "siri-teja-reddy-kasireddy",
@@ -1028,6 +1090,7 @@ export const registeredAttendees = [
     hopingToFind: "Funding for your venture",
     image: "https://www.gravatar.com/avatar/9954f40d3408d3e645d4e1752988b410?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "manasa-lakshmi-polimera",
@@ -1044,6 +1107,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/7b07a530ef70179b1215833261ab0104?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "abhilasha-nagpal",
@@ -1060,6 +1124,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/923e45b9cc092706f5173f6419a72a35?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "amal-trivedi",
@@ -1076,6 +1141,7 @@ export const registeredAttendees = [
     hopingToFind: "Friends with similar background.",
     image: "https://www.gravatar.com/avatar/357785da1daf1a055f5935195bfe9328?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "vamshi-krishna",
@@ -1092,6 +1158,7 @@ export const registeredAttendees = [
     hopingToFind: "Branding/Marketing + Funding for your venture(No rush, but want to connect) + Mentorship",
     image: "https://www.gravatar.com/avatar/1cb19fb4b8723e8e0d7a063918cfadd8?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "jaspreet-singh",
@@ -1108,6 +1175,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/e174df50de10e1b5ca62979481bd8afe?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "jenny-swaroop-modugu",
@@ -1124,6 +1192,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/bfaf73b37e8c5ecdd40e6f1de7e62e36?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "abhishek-reddy-cholleti",
@@ -1134,12 +1203,13 @@ export const registeredAttendees = [
     dept: "Mech",
     badge: "CONFIRMED ATTENDEE",
     role: "",
-    linkedin: "https://www.linkedin.com/feed/",
+    linkedin: "https://www.linkedin.com/in/abhishek-reddy-98b94055/",
     quote: "I lead AI Strategy for operations for 10 countries in Amazon. I am an avid reader about AI and also build with AI over weekends.",
     bringsToTable: "Mentoring",
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/d99e72536a30c0d5c12da145f1ef2bf7?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "k-visweswar-rao",
@@ -1156,6 +1226,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnecting with batchmates & Trichy alumni",
     image: "",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "selvakumar",
@@ -1172,6 +1243,7 @@ export const registeredAttendees = [
     hopingToFind: "Job opportunities",
     image: "https://www.gravatar.com/avatar/3eadcd8c26e509199a370134ddbe62e3?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "ramakrishna-kowta",
@@ -1188,6 +1260,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/136feb1d56fa4e3067bb3e73bca4adf1?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "sraghu",
@@ -1198,12 +1271,13 @@ export const registeredAttendees = [
     dept: "Civil",
     badge: "CONFIRMED ATTENDEE",
     role: "",
-    linkedin: "",
+    linkedin: "https://google.com",
     quote: "",
     bringsToTable: "Industry experience & networking",
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/88ea5f2c219f8ee09525430da7e6e850?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
   {
     id: "hathiram-banoth",
@@ -1220,6 +1294,7 @@ export const registeredAttendees = [
     hopingToFind: "Reconnect with batchmates",
     image: "https://www.gravatar.com/avatar/94c4615526ddb9ce9440681d68579ac9?s=240&d=404",
     isSpotlight: false,
+    isDignitary: false,
   },
 ];
 

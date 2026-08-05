@@ -125,9 +125,20 @@ OFFICE_BEARER_OVERRIDES = {
     },
     "ravichandran-rajagopal": {
         "badge": "VICE PRESIDENT",
-        "role": "Vice President, RECAL Hyderabad",
+        "role": "Vice President, RECAL Hyderabad · Patron donor",
         "image": "images/office-bearers/Ravichandran.png",
         "isSpotlight": True,
+        "isDignitary": True,
+    },
+    "k-v-vishnu-raju": {
+        "badge": "GUEST OF HONOUR",
+        "role": "Chairman, Sri Vishnu Educational Society · Patron donor",
+        # Official portrait from srivishnu.edu.in/about-chairman (the page the
+        # chapter supplied); he is not on LinkedIn, so that page is his profile
+        # link and the card labels the button "Profile" rather than "LinkedIn".
+        "image": "images/avatars/k-v-vishnu-raju.jpg",
+        "isSpotlight": True,
+        "isDignitary": True,
     },
 }
 
@@ -285,14 +296,24 @@ def decade_for_batch(batch):
 
 
 def normalize_linkedin(raw):
+    """Normalizes the 'LinkedIn Profile URL' answer into a usable link.
+
+    Despite the column name, not everyone has LinkedIn — some give another
+    profile page instead (e.g. an institutional bio). Any http(s) URL is kept;
+    the UI labels the button "LinkedIn" or "Profile" based on the host, so a
+    non-LinkedIn link is not mislabelled. Rejecting them (as this once did)
+    silently dropped the link and sent visitors to a LinkedIn *search* for
+    someone who has no LinkedIn at all.
+    """
     raw = raw.strip()
-    if not raw or "linkedin.com" not in raw.lower():
+    if not raw:
         return ""
     if raw.startswith("http://") or raw.startswith("https://"):
         return raw
-    if raw.startswith("www."):
-        return "https://" + raw
-    return "https://www." + raw.lstrip("/")
+    # Bare host like "linkedin.com/in/foo" or "www.example.org/bio"
+    if re.match(r"^[\w.-]+\.[a-z]{2,}(/|$)", raw, re.I):
+        return "https://" + raw.lstrip("/")
+    return ""
 
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -369,6 +390,9 @@ def parse_attendees(rows):
             "hopingToFind": hoping_to_find,
             "image": image,
             "isSpotlight": False,
+            # Guests of honour / patron donors, surfaced first and visually
+            # distinguished in the roster. Set via OFFICE_BEARER_OVERRIDES.
+            "isDignitary": False,
         }
 
         override = OFFICE_BEARER_OVERRIDES.get(aid)
@@ -386,7 +410,7 @@ def to_js_literal(attendees):
         lines.append("  {")
         for key in ("id", "name", "degree", "batch", "decade", "dept", "badge",
                     "role", "linkedin", "quote", "bringsToTable", "hopingToFind",
-                    "image", "isSpotlight"):
+                    "image", "isSpotlight", "isDignitary"):
             value = a[key]
             js_value = json.dumps(value, ensure_ascii=False) if not isinstance(value, bool) else ("true" if value else "false")
             lines.append(f"    {key}: {js_value},")

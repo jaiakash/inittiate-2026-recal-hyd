@@ -2409,6 +2409,30 @@ footer li a:hover {
   position: relative;
 }
 
+/* Guests of honour / patron donors — sorted to the front of the roster and
+   given a gold frame so they read as distinct from confirmed attendees. */
+.attendee-card-dignitary {
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(180deg, rgba(194, 155, 69, 0.10), rgba(194, 155, 69, 0) 55%), var(--paper);
+  box-shadow: 0 6px 18px rgba(194, 155, 69, 0.16);
+}
+
+.attendee-card-dignitary:hover {
+  border-color: var(--gold);
+  box-shadow: 0 12px 28px rgba(194, 155, 69, 0.26);
+}
+
+.attendee-card-dignitary .attendee-avatar-box {
+  width: 62px;
+  height: 62px;
+  border-width: 2.5px;
+}
+
+.attendee-card-dignitary .attendee-badge {
+  color: #2a2410;
+  background: var(--gold);
+}
+
 .attendee-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(27, 58, 94, 0.1);
