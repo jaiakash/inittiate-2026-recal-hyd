@@ -1125,6 +1125,22 @@ export const registeredAttendees = [
     image: "https://www.gravatar.com/avatar/d99e72536a30c0d5c12da145f1ef2bf7?s=240&d=404",
     isSpotlight: false,
   },
+  {
+    id: "selvakumar",
+    name: "Selvakumar",
+    degree: "Ph.D.",
+    batch: "2026",
+    decade: "2020s",
+    dept: "Prod",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/selva-kumar-d-b747b2216/",
+    quote: "",
+    bringsToTable: "Industry experience & networking",
+    hopingToFind: "Job opportunities",
+    image: "https://www.gravatar.com/avatar/3eadcd8c26e509199a370134ddbe62e3?s=240&d=404",
+    isSpotlight: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
