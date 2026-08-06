@@ -1347,6 +1347,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "p-sloka-yamini",
+    name: "P Sloka Yamini",
+    degree: "B.Tech",
+    batch: "2024",
+    decade: "2020s",
+    dept: "Other",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/yamini-sloka-429a031a9?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    quote: "Www.havenandleaf.com \n\nMe and another Nitt alumni who had similar interests are now starting a company called as Haven and Leaf ( A non toxic sustainable personal care brand ) we are excited to meet other alumni who had done something similar and would inspire us.",
+    bringsToTable: "Mentoring",
+    hopingToFind: "Startup, www.havenandleaf.com",
+    image: "https://www.gravatar.com/avatar/2e957af03356c71a7e163b1a059ef630?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
