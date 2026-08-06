@@ -1330,6 +1330,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "kc-muni-kumar",
+    name: "KC Muni Kumar",
+    degree: "B.E.",
+    batch: "1975",
+    decade: "1970s",
+    dept: "ECE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "",
+    quote: "I was a  founder of specksystems ltd in aerospace and GIS",
+    bringsToTable: "Referrals",
+    hopingToFind: "Mentorship",
+    image: "https://www.gravatar.com/avatar/6d02a0573147fbfa94dbb3618db1a050?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
