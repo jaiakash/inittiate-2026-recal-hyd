@@ -1313,6 +1313,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "shankar-k",
+    name: "Shankar K",
+    degree: "B.Tech",
+    batch: "2023",
+    decade: "2020s",
+    dept: "ICE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://havenandlead.com",
+    quote: "Me and another Nitt alumni who had similar interests are now starting a company called as Haven and Leaf ( A non toxic sustainable personal care brand ) we are excited to meet other alumni who had done something similar and would inspire us.",
+    bringsToTable: "Great stories",
+    hopingToFind: "Startup, havenandleaf.com",
+    image: "https://www.gravatar.com/avatar/cd2b1c86bf4f57dc465598dfa411b11d?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
