@@ -1296,6 +1296,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "ksb-varma",
+    name: "KSB VARMA",
+    degree: "B.E.",
+    batch: "1975",
+    decade: "1970s",
+    dept: "ECE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "",
+    quote: "Open to collaborate",
+    bringsToTable: "Great stories",
+    hopingToFind: "Mentorship",
+    image: "https://www.gravatar.com/avatar/4d65f47c317cf363c1271c492dfdcf78?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
