@@ -1500,6 +1500,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "charan-singh",
+    name: "Charan Singh",
+    degree: "B.E.",
+    batch: "2000",
+    decade: "2000s",
+    dept: "ECE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/charans",
+    quote: "I am a senior telecom technology and business development leader with 26 years of helping global MNOs build high performance networks, ultimately enriching people’s communication experience. I also have led business development in semiconductor industry.",
+    bringsToTable: "Technical guidance & industry insights",
+    hopingToFind: "Job opportunities",
+    image: "https://www.gravatar.com/avatar/266a987abe4e9f728fbb18d3bfaf552d?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
