@@ -1381,6 +1381,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "sneha-ann-reji",
+    name: "Sneha Ann Reji",
+    degree: "B.Tech",
+    batch: "2024",
+    decade: "2020s",
+    dept: "CSE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://in.linkedin.com/in/sneha-ann-reji",
+    quote: "",
+    bringsToTable: "Industry experience & networking",
+    hopingToFind: "Mentorship",
+    image: "https://www.gravatar.com/avatar/d85ba637056755a4dc888255387c87b5?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
