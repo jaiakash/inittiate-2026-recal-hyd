@@ -1364,6 +1364,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "neelakanta-naidu-chittela",
+    name: "Neelakanta Naidu Chittela",
+    degree: "B.Tech",
+    batch: "2026",
+    decade: "2020s",
+    dept: "CSE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/neelakanta-chittela-1259b3284?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    quote: "",
+    bringsToTable: "Mentoring",
+    hopingToFind: "Mentorship",
+    image: "https://www.gravatar.com/avatar/d121441e77ab7646d4a067f5400da79c?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
