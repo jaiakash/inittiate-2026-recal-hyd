@@ -1449,6 +1449,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "shree-vidya-kolahal",
+    name: "Shree Vidya Kolahal",
+    degree: "B.Tech",
+    batch: "2019",
+    decade: "2010s",
+    dept: "CSE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/shree-vidya-kolahal-831208113?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+    quote: "",
+    bringsToTable: "Great stories",
+    hopingToFind: "Reconnect with batchmates",
+    image: "https://www.gravatar.com/avatar/ca887e8883c410ad1430cc53fe82dd27?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
