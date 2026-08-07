@@ -1534,6 +1534,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "vasishta-ganti",
+    name: "Vasishta Ganti",
+    degree: "B.Tech",
+    batch: "2009",
+    decade: "2000s",
+    dept: "Prod",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/vasishtaganti",
+    quote: "This will be my first alumni meet although I graduated 17 years ago. I do want to continue participating and hopefully contributing as we go ahead.",
+    bringsToTable: "Technical guidance & industry insights",
+    hopingToFind: "Mentorship",
+    image: "https://www.gravatar.com/avatar/1ddb38ba22fe72dd9d409540fe2cb58e?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
