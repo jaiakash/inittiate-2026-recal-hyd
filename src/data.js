@@ -1398,6 +1398,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "veena-sridhar",
+    name: "Veena Sridhar",
+    degree: "B.Tech",
+    batch: "2018",
+    decade: "2010s",
+    dept: "Prod",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/veena-sridhar?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    quote: "",
+    bringsToTable: "Mentoring",
+    hopingToFind: "Job opportunities",
+    image: "https://www.gravatar.com/avatar/d5ee3b8cfb8e7d1325631e078a889ed0?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
