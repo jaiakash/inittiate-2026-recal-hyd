@@ -1466,6 +1466,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "vikash-singh",
+    name: "Vikash Singh",
+    degree: "B.Tech",
+    batch: "2008",
+    decade: "2000s",
+    dept: "CSE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/singhvikash",
+    quote: "",
+    bringsToTable: "Technical guidance & industry insights",
+    hopingToFind: "Reconnect with batchmates",
+    image: "https://www.gravatar.com/avatar/b423179730ba327e8a5029c6af619c6f?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
