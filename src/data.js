@@ -1432,6 +1432,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "sagar-yerwar",
+    name: "Sagar yerwar",
+    degree: "M.Tech",
+    batch: "2015",
+    decade: "2010s",
+    dept: "Prod",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/sagar-yerwar",
+    quote: "",
+    bringsToTable: "Referrals",
+    hopingToFind: "Reconnect with batchmates",
+    image: "https://www.gravatar.com/avatar/afd696bae637f67b675fced8da962cc8?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
