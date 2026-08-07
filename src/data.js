@@ -1415,6 +1415,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "satyabrata-bhattacharjee",
+    name: "SATYABRATA BHATTACHARJEE",
+    degree: "B.Tech",
+    batch: "2026",
+    decade: "2020s",
+    dept: "ICE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/satyabrat-bhattacharya-779680124",
+    quote: "",
+    bringsToTable: "Mentoring",
+    hopingToFind: "Job opportunities",
+    image: "https://www.gravatar.com/avatar/5c36e2add69a118039886253683db451?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
