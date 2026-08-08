@@ -1585,6 +1585,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "diksha-gulati",
+    name: "Diksha Gulati",
+    degree: "B.Tech",
+    batch: "2026",
+    decade: "2020s",
+    dept: "EEE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/diksha-gulati-251543222?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+    quote: "",
+    bringsToTable: "Great stories",
+    hopingToFind: "Mentorship",
+    image: "https://www.gravatar.com/avatar/4112feddcb801a6b7c472651e0f741a4?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
