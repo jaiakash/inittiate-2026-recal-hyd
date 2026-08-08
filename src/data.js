@@ -1568,6 +1568,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "k-v-v-sai-srikar",
+    name: "K V V SAI SRIKAR",
+    degree: "B.Tech",
+    batch: "2026",
+    decade: "2020s",
+    dept: "EEE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://in.linkedin.com/in/sai-srikar-k-v-v-133051263",
+    quote: "Better to tell them in person",
+    bringsToTable: "Referrals",
+    hopingToFind: "Hiring opportunities",
+    image: "https://www.gravatar.com/avatar/525b0752c4cd245d062c2f3e7de9953a?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
