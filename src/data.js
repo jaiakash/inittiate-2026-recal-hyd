@@ -1619,6 +1619,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "vaishnavi-sridhar",
+    name: "Vaishnavi Sridhar",
+    degree: "B.Tech",
+    batch: "2020",
+    decade: "2020s",
+    dept: "EEE",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/vaish21sridh",
+    quote: "",
+    bringsToTable: "Industry experience & networking",
+    hopingToFind: "Reconnect with batchmates",
+    image: "https://www.gravatar.com/avatar/c83730d96eb6d33d0ac35443895caea3?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
