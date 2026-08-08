@@ -1551,6 +1551,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "vinay-kumar-mamidala",
+    name: "Vinay Kumar Mamidala",
+    degree: "B.Tech",
+    batch: "2013",
+    decade: "2010s",
+    dept: "Mech",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.linkedin.com/in/vinaymamidala1291",
+    quote: "",
+    bringsToTable: "Great stories",
+    hopingToFind: "Reconnect with batchmates",
+    image: "https://www.gravatar.com/avatar/aeabd175178a1c81cd6bdd74d3a0a324?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
