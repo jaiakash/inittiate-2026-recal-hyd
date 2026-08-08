@@ -1602,6 +1602,23 @@ export const registeredAttendees = [
     isSpotlight: false,
     isDignitary: false,
   },
+  {
+    id: "sheik-dawood-g",
+    name: "Sheik Dawood g",
+    degree: "B.E.",
+    batch: "2001",
+    decade: "2000s",
+    dept: "MME",
+    badge: "CONFIRMED ATTENDEE",
+    role: "",
+    linkedin: "https://www.imdb.com/name/nm7850270/",
+    quote: "",
+    bringsToTable: "Great stories",
+    hopingToFind: "Reconnect with batchmates",
+    image: "https://www.gravatar.com/avatar/cb7a8c41b8847b2d09166435ac0d5795?s=240&d=404",
+    isSpotlight: false,
+    isDignitary: false,
+  },
 ];
 
 export const chapterOfficeMembers = [
