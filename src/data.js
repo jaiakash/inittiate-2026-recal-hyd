@@ -1656,7 +1656,7 @@ export const registeredAttendees = [
   {
     id: "ramji-g",
     name: "Ramji G",
-    degree: "B.Tech",
+    degree: "Ph.D.",
     batch: "2026",
     decade: "2020s",
     dept: "Other",
